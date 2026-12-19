@@ -94,26 +94,26 @@ body.is-content .naeo-home{display:none!important}
   body.is-home{overflow-x:hidden;overflow-y:auto}
   .naeo-home{--n:1;height:auto;min-height:100svh;overflow:clip;padding:0 10px;font-size:16px;line-height:21px}
   .naeo-header{left:10px;right:10px;border-bottom:1px solid #000}
-  .naeo-header-line{grid-template-columns:repeat(4,1fr);font-size:16px;line-height:24px}
+  .naeo-header-line{grid-template-columns:repeat(4,1fr);font-size:14px;line-height:22px}
   .naeo-home .naeo-header{position:relative;top:auto;left:auto;right:auto;height:auto;padding:0;background:#fff}
   .naeo-home .naeo-header-line>a{display:flex;align-items:center;min-height:44px}
   .naeo-brand:hover .naeo-brand-short,.naeo-brand:focus-visible .naeo-brand-short{visibility:visible}
   .naeo-brand:hover .naeo-brand-name,.naeo-brand:focus-visible .naeo-brand-name{visibility:hidden}
   .naeo-content{position:relative;width:100%;height:auto;overflow:visible}
   .naeo-right{float:none;width:100%!important;height:auto;overflow:visible}
-  .naeo-side{position:static;display:flex;flex-wrap:wrap;gap:0 20px;width:auto;height:auto;padding:8px 0 0}
+  .naeo-side{position:static;display:flex;flex-wrap:wrap;gap:0 20px;width:auto;height:auto;padding:8px 0 0;font-size:14px}
   .naeo-menu-item{height:auto}
   .naeo-menu-item>a{display:flex;align-items:center;min-height:44px;line-height:22px}
   .naeo-home-content{position:relative;width:100%;height:auto;margin:0;overflow:visible}
   .naeo-summary{position:relative;display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;width:100%;padding:8px 0 0;background:none;pointer-events:auto}
-  .naeo-summary-name{display:block;width:auto;line-height:21px}
+  .naeo-summary-name{display:block;width:auto;font-size:14px;line-height:21px}
   .naeo-summary-copy{display:block;line-height:21px}
   .naeo-summary-copy>div{min-height:0}
   .naeo-summary-copy>div:nth-child(n+3){display:none}
   .naeo-poster{display:none}
   .naeo-mobile-poster{display:block;width:100%;height:auto;margin-top:32px;padding:0;overflow:visible}
   .naeo-mobile-poster>div{display:block;width:100%;padding:0;transform:none;will-change:auto}
-  .naeo-mobile-poster>div>svg{display:block;width:100%;max-width:100%;height:auto;margin:0;overflow:visible}
+  .naeo-mobile-poster>div>svg{display:block;width:86%;max-width:100%;height:auto;margin:0 0 0 auto;overflow:visible}
   .naeo-mobile-poster .type-playground{display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;width:100%;height:auto;min-height:0;margin:48px 0 0;padding:0 0 max(20px,env(safe-area-inset-bottom))}
   .type-controls{width:100%;margin-right:0;font-size:14px;gap:12px}
   .match-actions{gap:14px}
@@ -162,20 +162,30 @@ body.is-content .naeo-home{display:none!important}
 .viewer-shell{display:grid;place-items:center;height:100svh;padding:60px 18px 18px}
 .viewer-art{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0}
 .viewer-art img{display:block;width:100%;height:100%;object-fit:contain}
+#projectIndexDialog{position:fixed;inset:0 auto 0 0;z-index:40000;box-sizing:border-box;width:min(82vw,320px);height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px 18px max(20px,env(safe-area-inset-bottom));border:0;border-right:1px solid #000;background:#fff;color:#000;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;font-weight:500;line-height:1.4}
+#projectIndexDialog[open]{display:flex;flex-direction:column}
+#projectIndexDialog::backdrop{background:rgb(0 0 0 / .22)}
+.project-menu-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:10px;border-bottom:1px solid #000}
+.project-menu-header h2{margin:0;font:500 14px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif}
+.project-menu-header button{min-height:44px;padding-left:14px;font-size:14px}
+.project-menu-list{margin-top:14px}
+.project-menu-list ul{display:flex;flex-direction:column;gap:0;list-style:none;margin:0;padding:0}
+.project-menu-list button{display:block;width:100%;min-height:48px;padding:12px 0;text-align:left;font:500 15px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+.project-menu-list button[aria-current=page],.project-menu-list button:hover{text-decoration:underline;text-underline-offset:4px}
+#projectIndexDialog button:focus-visible{outline:1px solid #000;outline-offset:2px}
 @media(max-width:768px){
-  .work-layout{display:block;margin:0 10px;padding-top:58px;padding-bottom:26px}
-  .work-sidebar{position:static;max-height:none;overflow:visible;padding:0;margin-bottom:26px}
-  .work-categories{flex-direction:row;flex-wrap:wrap;gap:10px 20px;font-size:16px;line-height:1.4}
-  .project-index{margin-top:24px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
-  .project-index ul{flex-direction:row;gap:22px;width:max-content;min-width:100%}
-  .project-index li{flex-shrink:0}
-  .project-index button{font-size:18px;line-height:1.3}
+  .work-page{overflow-x:clip}
+  .work-layout{display:block;margin:0 10px;padding-top:52px;padding-bottom:26px}
+  .work-sidebar{position:sticky;top:43px;z-index:60;max-height:none;overflow:visible;padding:0;margin-bottom:18px;background:#fff}
+  .work-categories{flex-direction:row;flex-wrap:wrap;gap:0 18px;font-size:14px;line-height:1.4}
+  .work-categories button{min-height:44px}
+  .project-index{display:none}
   .project-lead-image{aspect-ratio:4/3}
   .image-caption{display:block;font-size:14px;line-height:1.4}
   .image-caption>span{display:block}
   .image-caption>span:last-child{text-align:left;margin-top:3px}
   .project-introduction{display:block;padding:28px 0 38px}
-  .project-introduction h2{font-size:42px;margin-bottom:22px}
+  .project-introduction h2{font-size:30px;margin-bottom:18px}
   .project-copy{font-size:16px;max-width:34em}
   .project-discipline{margin-top:16px}
   .project-process h3{font-size:18px;margin-bottom:14px}
@@ -414,6 +424,10 @@ body.is-content .naeo-home{display:none!important}
   </div>
  </div>
 </main>
+<dialog id="projectIndexDialog" aria-labelledby="projectIndexTitle" aria-modal="true">
+ <header class="project-menu-header"><h2 id="projectIndexTitle">GRAPHIC</h2><button type="button" id="closeProjectIndex" aria-label="Close project menu">Close</button></header>
+ <nav class="project-menu-list" aria-label="Project names"><ul id="mobileProjectList"></ul></nav>
+</dialog>
 <dialog id="projectDialog" aria-labelledby="projectTitle"><div class="project-toolbar"><span id="projectDiscipline"></span><button type="button" id="closeProject" aria-label="Close project">Close <span aria-hidden="true">×</span></button></div><div id="projectDetail"></div></dialog>
 <div hidden aria-hidden="true"><svg class="ink-drawing" viewBox="0 0 220 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M109 273Q120 223 106 165T121 44M111 259Q81 218 58 190M112 220Q150 183 161 152M110 172Q82 142 54 114M113 142Q145 111 151 79"/><path d="M58 190C-2 184 27 124 58 190C67 136 98 154 58 190ZM161 152C137 113 184 96 161 152C208 109 215 160 161 152ZM54 114C-4 109 22 68 54 114C35 48 91 68 54 114ZM151 79C120 44 161 23 151 79C189 30 205 73 151 79ZM121 44C88 29 113 2 121 44C151 8 161 43 121 44Z"/><path d="M114 276L161 253M107 266L62 242M58 190Q48 168 34 155M161 152L182 133M54 114L29 91M151 79L169 60"/><ellipse cx="112" cy="280" rx="63" ry="8"/></g><g fill="currentColor"><path d="M106 232Q78 205 82 234Q98 248 106 232ZM117 203Q146 175 146 201Q136 217 117 203ZM107 159Q77 129 80 154Q93 174 107 159Z"/><circle cx="121" cy="44" r="2"/><circle cx="58" cy="190" r="2"/></g></svg></div>
 
@@ -438,6 +452,7 @@ const portfolio = one('#portfolioWorks');
 const about = one('#portfolioAbout');
 const contact = one('#portfolioContact');
 const dialog = one('#projectDialog');
+const indexDialog = one('#projectIndexDialog');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let currentCategory = 'Graphic';
 const descriptions = {
@@ -460,6 +475,7 @@ function routeTo(route,{push=true}={}){
   const requestedProject=parts[1];
   if(!['home','about','contact','graphic','illustration','uxui'].includes(route))route='home';
   dispatchEvent(new CustomEvent('portfolio:route',{detail:route}));
+  closeProjectIndex({restoreFocus:false});
   if(dialog.open)dialog.close();
   const isHome=route==='home',isAbout=route==='about',isContact=route==='contact';
   document.body.classList.toggle('is-content',!isHome);
@@ -496,9 +512,15 @@ function routeTo(route,{push=true}={}){
 document.addEventListener('click',event=>{
   const button=event.target.closest('[data-route]');
   if(!button||button.disabled)return;
-  event.preventDefault();routeTo(button.dataset.route);
+  event.preventDefault();
+  const category=routeCategories[button.dataset.route];
+  if(category && matchMedia('(max-width:768px)').matches){openProjectIndex(category,button);return;}
+  routeTo(button.dataset.route);
 });
-all('[data-filter]').forEach(button=>button.addEventListener('click',()=>routeTo(slug(button.dataset.filter))));
+all('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+  if(matchMedia('(max-width:768px)').matches)openProjectIndex(button.dataset.filter,button);
+  else routeTo(slug(button.dataset.filter));
+}));
 all('[data-home]').forEach(button=>button.addEventListener('click',()=>routeTo('home')));
 addEventListener('popstate',()=>routeTo(location.hash.slice(1)||'home',{push:false}));
 try{history.scrollRestoration='manual';}catch(_){}
@@ -543,6 +565,45 @@ let selectedProject=null;
 let selectedMedia=[];
 let originatingImage=null;
 let closingProject=false;
+let originatingMenuControl=null;
+let menuEntrance=null;
+const mobileProjectMenu=matchMedia('(max-width:768px)');
+
+function openProjectIndex(category,control){
+  if(!mobileProjectMenu.matches){routeTo(slug(category));return;}
+  const projects=projectData.filter(project=>project.categories.includes(category));
+  originatingMenuControl=control||document.activeElement;
+  one('#projectIndexTitle').textContent=category==='UX/UI'?'UX/UI':category.toUpperCase();
+  const items=projects.map(project=>{
+    const li=document.createElement('li'),button=document.createElement('button');
+    button.type='button';button.textContent=project.name;button.dataset.drawerProject=project.id;
+    if(!portfolio.hidden && currentCategory===category && selectedProject?.id===project.id)button.setAttribute('aria-current','page');
+    button.addEventListener('click',()=>routeTo(`${slug(category)}/${project.id}`));
+    li.append(button);return li;
+  });
+  one('#mobileProjectList').replaceChildren(...items);
+  indexDialog.dataset.category=category;indexDialog.scrollTop=0;
+  menuEntrance?.cancel();
+  if(!indexDialog.open)indexDialog.showModal();
+  dispatchEvent(new CustomEvent('portfolio:drawer',{detail:'open'}));
+  if(!reducedMotion.matches)menuEntrance=indexDialog.animate([{transform:'translateX(-100%)'},{transform:'translateX(0)'}],{duration:220,easing:'cubic-bezier(.22,.61,.36,1)'});
+  (indexDialog.querySelector('[aria-current=page]')||indexDialog.querySelector('[data-drawer-project]')||one('#closeProjectIndex')).focus({preventScroll:true});
+}
+
+function closeProjectIndex({restoreFocus=true}={}){
+  if(!indexDialog?.open)return;
+  menuEntrance?.cancel();menuEntrance=null;indexDialog.close();
+  if(restoreFocus && originatingMenuControl?.isConnected)originatingMenuControl.focus({preventScroll:true});
+}
+
+one('#closeProjectIndex').addEventListener('click',()=>closeProjectIndex());
+indexDialog.addEventListener('cancel',event=>{event.preventDefault();closeProjectIndex();});
+indexDialog.addEventListener('click',event=>{
+  if(event.target!==indexDialog)return;
+  const r=indexDialog.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeProjectIndex();
+});
+mobileProjectMenu.addEventListener('change',()=>{if(!mobileProjectMenu.matches)closeProjectIndex({restoreFocus:false});});
 
 const escapeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const photoSets={
@@ -1239,6 +1300,7 @@ setHistory(openingRoute,true);
   addEventListener('blur',release);
   addEventListener('resize',resize,{passive:true});
   addEventListener('portfolio:route',event=>{if(event.detail!=='home')sleep();});
+  addEventListener('portfolio:drawer',()=>sleep());
   addEventListener('portfolio:home',()=>{sleep();prepare();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)sleep();});
   reduced.addEventListener('change',()=>{sleep();if(!reduced.matches)prepare();});
@@ -1483,6 +1545,7 @@ setHistory(openingRoute,true);
     });
     function suspend(){gesture=null;highlight(null);if(busy)newGame();}
     addEventListener('portfolio:route',event=>{if(event.detail!=='home')suspend();});
+    addEventListener('portfolio:drawer',suspend);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
     addEventListener('blur',suspend);
     render();state('idle');
