@@ -188,10 +188,70 @@ body.is-content .naeo-home{display:none!important}
 .project-copy{font-size:clamp(16px,1.45vw,20px);font-weight:400;line-height:1.45}
 .project-copy p+p:not([class]){margin-top:1em}
 .project-copy strong{font-weight:700}
+.project-detail-note{margin-top:1.25em;font-size:calc(1em - 3px);line-height:1.5;color:#666}
 .project-discipline{margin-top:20px;font-size:14px;line-height:1.4}
 .project-preview-note{margin-top:18px;font-size:14px;line-height:1.4;color:#666}
 .project-process h3{font:500 18px/1.3 Helvetica,Arial,'PingFang SC','Hiragino Sans GB',sans-serif;margin:0 0 18px}
 .project-supporting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}
+/* Keep the navigation, copy and artwork on one set of edges in a screen study. */
+.work-page:has(.case-screens){--panel-gap:clamp(8px,1vw,18px)}
+@media(min-width:769px){
+  .work-page:has(.case-screens) .naeo-header{left:0;right:0;padding-inline:var(--work-gutter)}
+  .work-page:has(.case-screens) .naeo-header-line{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--panel-gap)}
+}
+.case-study:has(.case-screens) .project-introduction{column-gap:var(--panel-gap)}
+.case-study:has(.case-screens) .project-introduction h2{margin-inline-start:-.08em}
+.case-study:has(.case-screens) .project-copy{max-width:none}
+.case-screens,.case-breakdown{container-type:inline-size}
+.case-breakdown{margin:0}
+.breakdown-image{display:block;width:100%;cursor:zoom-in}
+.breakdown-image span{display:block;overflow:hidden}
+.breakdown-image span+span{display:none}
+.breakdown-image img{width:100%;height:auto;display:block;max-width:none}
+.case-screens figure{margin:0}
+.case-scenes{display:grid;gap:var(--panel-gap)}
+.case-scenes .project-image{background:transparent}
+/* Match the rounded corners built into the rollator PNG in the paired view only. */
+.case-scenes .project-support:first-child .project-image{border-radius:3.1% / 4.95%}
+.case-sheet,.case-frames{display:grid;align-items:center}
+.case-sheet{background:#f3f4f1;grid-template-columns:repeat(7,clamp(9.6cqw,15.2svh,11.65cqw));justify-content:center;gap:1.55cqw;padding:5.5cqw 0 4cqw}
+.case-stack{display:grid;gap:1.15cqw;min-width:0;position:relative}
+.case-stack:nth-child(4){top:-3cqw}
+.case-stack:nth-child(3),.case-stack:nth-child(5){top:1.5cqw}
+.case-phone{display:block;width:100%;min-width:0;aspect-ratio:628/1269;border-radius:17% / 8.4%;cursor:zoom-in}
+.case-phone img{display:block;width:100%;height:auto}
+.case-sheet .case-phone{box-shadow:0 .32cqw .5cqw rgb(20 38 37 / .11)}
+.case-screens .case-phone:focus-visible{outline:2px solid #3182dc;outline-offset:3px}
+.case-legend{display:grid;grid-template-columns:1fr 2fr;gap:var(--panel-gap);align-items:baseline;padding:13px 0 clamp(36px,5cqw,84px);font-size:clamp(15px,1.3cqw,20px);font-weight:400;line-height:1.35}
+.case-legend span:only-child{grid-column:1/-1}
+.case-legend span+span{color:#474c4a;text-align:right;text-wrap:balance}
+.case-screens figure:last-child .case-legend{padding-bottom:0}
+.case-mist{--panel:#dfe8ea}
+.case-sage{--panel:#dce3d8;--second:#aabcae}
+.case-pine{--panel:#244e50}
+.case-stone{--panel:#e9e7e1;--second:#c5d6d4}
+.case-fog{--panel:#dbe5e7;--second:#b7cbcc}
+.case-frames[data-count="3"]{grid-template-columns:repeat(3,min(23.73cqw,35.5svh));justify-content:space-evenly;padding:min(4.35cqw,5.25svh) 0;background:var(--panel)}
+.case-frames[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--panel-gap)}
+.case-frames[data-count="2"] .case-frame{display:grid;grid-template-columns:min(62%,38svh);justify-content:center;padding:min(5.4cqw,5svh) 0;background:var(--panel)}
+.case-frames[data-count="2"] .case-frame+.case-frame{background:var(--second,var(--panel))}
+.case-frame{min-width:0}
+.case-frame img{filter:drop-shadow(0 .65cqw .65cqw rgb(17 31 30 / .12))}
+@container (max-width:600px){
+  .breakdown-image span+span{display:flex;justify-content:flex-end;margin-top:var(--panel-gap)}
+  .breakdown-image span:first-child img{width:calc(100% / var(--split))}
+  .breakdown-image span+span img{width:calc(100% / (1 - var(--split)));flex:none}
+  .case-breakdown .case-legend{grid-template-columns:1fr auto}
+  .case-sheet{grid-template-columns:repeat(5,minmax(0,1fr));gap:2.5cqw 1.8cqw;padding:4cqw 3cqw}
+  .case-stack{display:contents}
+  .case-frames[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;padding:6cqw 4cqw}
+  .case-frames[data-count="2"] .case-frame{grid-template-columns:80%;padding:6cqw 0}
+  .case-legend{grid-template-columns:38fr 62fr;gap:12px;padding:10px 0 28px;font-size:14px}
+  .case-legend span+span{font-size:13px;line-height:1.4}
+  .case-legend:has(br){grid-template-columns:1fr;row-gap:5px}
+  .case-legend:has(br) span+span{font-size:clamp(12px,4cqw,13px)}
+  .case-overview .case-legend{grid-template-columns:1fr auto}
+}
 #projectDialog{position:fixed;inset:0;z-index:30000;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;overflow:auto;overscroll-behavior:contain;background:#fff;color:#000;font-family:Helvetica,Arial,'PingFang SC','Hiragino Sans GB',sans-serif}
 #projectDialog::backdrop{background:#fff}
 .project-toolbar{position:fixed;z-index:2;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:52px;padding:12px 18px;background:#fff;font-size:16px;line-height:1.3}
@@ -201,6 +261,11 @@ body.is-content .naeo-home{display:none!important}
 .viewer-shell{display:grid;place-items:center;height:100svh;padding:60px 18px 18px}
 .viewer-art{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0}
 .viewer-art img{display:block;width:100%;height:100%;object-fit:contain}
+#projectDialog .screen-viewer{grid-template-rows:minmax(0,1fr) auto;gap:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));height:100dvh}
+.screen-viewer .viewer-art{min-width:0}
+.screen-controls{display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
+.screen-controls span{min-width:4em;text-align:center}
+.screen-controls button{width:48px;height:44px;font-size:23px;line-height:1}
 #projectIndexDialog{position:fixed;inset:0 auto 0 0;z-index:40000;box-sizing:border-box;width:min(82vw,320px);height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px 18px max(20px,env(safe-area-inset-bottom));border:0;border-right:1px solid #000;background:#fff;color:#000;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;font-family:Helvetica,Arial,'PingFang SC','Hiragino Sans GB',sans-serif;font-size:15px;font-weight:500;line-height:1.4}
 #projectIndexDialog[open]{display:flex;flex-direction:column}
 #projectIndexDialog::backdrop{background:rgb(0 0 0 / .22)}
@@ -627,8 +692,71 @@ const projectData = [
       src:'./studio-assets/projects/even/cover.png', caption:'Overview',
       alt:'A phone displaying EVEN next to the PathSense sensor on textured paving.',
       width:1376, height:864
+    },{
+      src:'./studio-assets/projects/even/pathsense-exploded.png', caption:'PathSense', note:'Exploded view',
+      alt:'PathSense front cover, inner frame, circuit board, battery, clip housing and assembled sensor, in order.',
+      width:2172, height:724, placement:'afterOverview', splitAt:1022
+    },{
+      src:'./studio-assets/projects/even/stroller.png', caption:'Stroller',
+      alt:'A person checks the EVEN route on a phone beside a sensor clipped to a stroller handle.',
+      width:1376, height:864, placement:'closing'
+    },{
+      src:'./studio-assets/projects/even/rollator.png', caption:'Rollator',
+      alt:'A woman approaches a curb ramp with PathSense attached to the frame of her rollator.',
+      width:735, height:552, placement:'closing'
     }],
-    description:'**EVEN is a community-powered navigation app that recommends routes based on each user’s access needs and current road conditions.** It compares route compatibility, highlights known barriers, communicates data confidence, and provides **low-attention guidance** during travel.\n\nAn optional modular sensor can be attached to compatible wheeled devices to detect changes in slope, surface quality, and ground level. After each journey, users can confirm detected conditions, helping improve shared route data for future travelers.'
+    screenGroups:[
+      {
+        title:'Getting started', tone:'mist',
+        screens:[
+          {src:'./studio-assets/projects/even/screens/10.png',caption:'Launch',alt:'The EVEN wordmark on the launch screen.'},
+          {src:'./studio-assets/projects/even/screens/9.png',caption:'Welcome',alt:'Welcome message reading “Move through the city your way.”'},
+          {src:'./studio-assets/projects/even/screens/1.png',caption:'Sign in',alt:'Sign in with an email address or choose a sign-up option.'}
+        ]
+      },
+      {
+        title:'Personal setup', tone:'sage',
+        screens:[
+          {src:'./studio-assets/projects/even/screens/8.png',caption:'Age range',alt:'Optional age range selection with a Skip button.'},
+          {src:'./studio-assets/projects/even/screens/3.png',caption:'Setup complete',alt:'Start planning a first trip or review mobility preferences.'}
+        ]
+      },
+      {
+        title:'Route comparison', tone:'pine',
+        note:'The step-free route takes three minutes longer than the fastest option.',
+        screens:[
+          {src:'./studio-assets/projects/even/screens/2.png',caption:'Plan a trip',alt:'Three routes on a map with filters for steps, surface and slope.'},
+          {src:'./studio-assets/projects/even/screens/6.png',caption:'Compare routes',alt:'Three routes compared by travel time, surface, elevation and personal match score.'},
+          {src:'./studio-assets/projects/even/screens/4.png',caption:'Why this route?',alt:'Step-free access, gentle slopes and recent community checks explain the recommendation.'}
+        ]
+      },
+      {
+        title:'Low-attention guidance', tone:'stone',
+        note:'Directions appear on the lock screen,\nand distinct vibration patterns tell you which way to turn.',
+        screens:[
+          {src:'./studio-assets/projects/even/screens/16.png',caption:'Turn-by-turn navigation',alt:'Map showing the next right turn onto Washington Avenue and a barrier ahead.'},
+          {src:'./studio-assets/projects/even/screens/7.png',caption:'Lock screen',alt:'Lock screen notification showing a right turn in 200 ft onto Washington Ave, 12 minutes remaining and a vibration icon.'}
+        ]
+      },
+      {
+        title:'Road conditions', tone:'fog',
+        note:'A one-minute detour avoids an uneven stretch of road.',
+        screens:[
+          {src:'./studio-assets/projects/even/screens/5.png',caption:'Surface alert',alt:'PathSense flags uneven pavement and shows its potential impact on travel.'},
+          {src:'./studio-assets/projects/even/screens/19.png',caption:'Rerouting',alt:'The original and revised routes compared after a barrier is detected.'}
+        ]
+      },
+      {
+        title:'Trips, updates & settings', tone:'pine',
+        screens:[
+          {src:'./studio-assets/projects/even/screens/15.png',caption:'Trips',alt:'Frequent places, saved routes and recent trips.'},
+          {src:'./studio-assets/projects/even/screens/18.png',caption:'Updates',alt:'Notifications about new barriers, elevator outages and improved surfaces.'},
+          {src:'./studio-assets/projects/even/screens/20.png',caption:'Profile',alt:'Mobility preferences, PathSense connection and guidance settings.'}
+        ]
+      }
+    ],
+    description:'**EVEN is a community-powered navigation app that recommends routes based on each user’s access needs and current road conditions.** It compares route compatibility, highlights known barriers, communicates data confidence, and provides **low-attention guidance** during travel.\n\nAn optional modular sensor can be attached to compatible wheeled devices to detect changes in slope, surface quality, and ground level. After each journey, users can confirm detected conditions, helping improve shared route data for future travelers.',
+    detailNote:'PathSense is an optional compact sensor designed to attach to wheeled **mobility devices** and **everyday equipment**. It detects changes in **slope**, surface **roughness**, **vibration**, and **ground level** while the user travels. The sensor **sends** raw data to the **EVEN app**, where it is combined with community **reports** and **existing** map information to identify possible barriers and **improve** route guidance. PathSense supports the system but does **not** make route decisions **independently.**'
   },
   { id:'the-root-line', name:'The Root Line', year:2026, categories:['Graphic','UX/UI'], type:'Physical & digital systems', art:'root', description:'A project connecting physical and digital touchpoints.' },
   { id:'mugwort', name:'mugwort', year:2026, categories:['Graphic'], type:'Packaging / 3D', workingTitle:true, description:'Project images and details to be added.' },
@@ -821,6 +949,17 @@ function mediaMarkup(media,priority=false){
 }
 
 function mediaFigure(media,lead=false){
+  if(media.splitAt){
+    // On a narrow page, wrap the same artwork between components. The viewer keeps the full strip.
+    const split=media.splitAt/media.width;
+    return `<figure class="case-breakdown">
+      <button type="button" class="breakdown-image" data-media="${media.id}" aria-label="View ${escapeText(media.caption)} exploded view fullscreen" style="--split:${split}">
+        <span>${mediaMarkup(media)}</span>
+        <span aria-hidden="true">${mediaMarkup({...media,alt:''})}</span>
+      </button>
+      <figcaption class="case-legend"><span>${escapeText(media.caption)}</span><span>${escapeText(media.note)}</span></figcaption>
+    </figure>`;
+  }
   return `<figure class="${lead?'project-lead':'project-support'}">
     <button type="button" class="project-image ${lead?'project-lead-image':''}${media.reference?'':' project-original'}" data-media="${media.id}" aria-label="View ${escapeText(selectedProject.name)} — ${escapeText(media.caption)} fullscreen">${mediaMarkup(media,lead)}</button>
     ${media.reference?`<figcaption class="image-caption"><span>${escapeText(media.caption)}</span><span>Reference image · <a href="${escapeText(media.source)}" target="_blank" rel="noopener noreferrer">${escapeText(media.author)}</a></span></figcaption>`:''}
@@ -832,6 +971,44 @@ function projectDescription(text){
     const copy=escapeText(paragraph).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
     return `<p>${copy}</p>`;
   }).join('');
+}
+
+// The contact sheet and the large compositions share one reading order and viewer.
+function screenButton(screen){
+  return `<button type="button" class="case-phone" data-screen="${screen.index}" aria-label="View ${escapeText(screen.caption)} fullscreen">${mediaMarkup(screen)}</button>`;
+}
+
+function screenGallery(groups,media){
+  if(!groups?.length)return '';
+  const screens=groups.flatMap(group=>group.screens);
+  const afterOverview=media.filter(item=>item.placement==='afterOverview');
+  const closing=media.filter(item=>item.placement==='closing');
+  // Columns follow the original photo ratios so the row has one height without cropping.
+  const columns=closing.map(item=>`${item.width/item.height}fr`).join(' ');
+  // Offset the outer stacks by half a phone, leaving the frame of every device intact.
+  const stacks=[1,2,3,3,3,2,1];
+  let offset=0;
+  const overview=stacks.map(count=>{
+    const column=screens.slice(offset,offset+count);
+    offset+=count;
+    return `<div class="case-stack">${column.map(screenButton).join('')}</div>`;
+  }).join('');
+  return `<section class="case-screens" aria-label="Project gallery">
+    <figure class="case-overview">
+      <div class="case-sheet">${overview}</div>
+      <figcaption class="case-legend"><span>Interface overview</span><span>${screens.length} screens</span></figcaption>
+    </figure>
+    ${afterOverview.map(item=>mediaFigure(item)).join('')}
+    ${groups.map(group=>`<figure class="case-group">
+      <div class="case-frames case-${group.tone}" data-count="${group.screens.length}">
+        ${group.screens.map(screen=>`<div class="case-frame">${screenButton(screen)}</div>`).join('')}
+      </div>
+      <figcaption class="case-legend"><span>${escapeText(group.title)}</span>${group.note?`<span>${escapeText(group.note).replace(/\n/g,'<br>')}</span>`:''}</figcaption>
+    </figure>`).join('')}
+    ${closing.length?`<div class="case-scenes" style="grid-template-columns:${columns}">
+      ${closing.map(item=>mediaFigure(item)).join('')}
+    </div>`:''}
+  </section>`;
 }
 
 function renderCollection(category,requestedId){
@@ -870,21 +1047,37 @@ function selectProject(id,{push=false,focus=false}={}){
   const changed=selectedProject?.id!==id;
   selectedProject=project;
   selectedMedia=mediaFor(project,currentCategory);
+  const supporting=selectedMedia.slice(1).filter(media=>!media.placement);
+  const screens=[];
+  const groups=project.screenGroups?.map(group=>({...group,screens:group.screens.map(image=>{
+    const screen={...image,width:628,height:1269,index:screens.length};
+    screens.push(screen);
+    return screen;
+  })}));
   all('#projectList button').forEach(button=>button.setAttribute('aria-current',String(button.dataset.project===id)));
   one('#projectArticle').innerHTML=`<article class="case-study" aria-labelledby="selectedProjectTitle">
     ${mediaFigure(selectedMedia[0],true)}
     <section class="project-introduction">
       <div class="project-heading">${projectYear(project)===null?'':`<p class="project-case-year">${projectYear(project)}</p>`}<h2 id="selectedProjectTitle" tabindex="-1">${escapeText(project.name)}</h2></div>
-      <div class="project-copy">${projectDescription(project.description)}<p class="project-discipline">${escapeText(project.type)}</p>${selectedMedia.some(media=>media.reference)?'<p class="project-preview-note">Reference photographs for layout preview.</p>':''}</div>
+      <div class="project-copy">
+        ${projectDescription(project.description)}
+        ${project.detailNote?`<div class="project-detail-note">${projectDescription(project.detailNote)}</div>`:''}
+        <p class="project-discipline">${escapeText(project.type)}</p>
+        ${selectedMedia.some(media=>media.reference)?'<p class="project-preview-note">Reference photographs for layout preview.</p>':''}
+      </div>
     </section>
-    ${selectedMedia.length>1?`<section class="project-process" aria-labelledby="processTitle">
+    ${screenGallery(groups,selectedMedia)}
+    ${supporting.length?`<section class="project-process" aria-labelledby="processTitle">
       <h3 id="processTitle">Process &amp; details</h3>
-      <div class="project-supporting-grid">${selectedMedia.slice(1).map(media=>mediaFigure(media)).join('')}</div>
+      <div class="project-supporting-grid">${supporting.map(media=>mediaFigure(media)).join('')}</div>
     </section>`:''}
   </article>`;
   all('#projectArticle [data-media]').forEach(button=>button.addEventListener('click',()=>{
     const media=selectedMedia.find(item=>item.id===button.dataset.media);
     openProjectImage(project,media,button);
+  }));
+  all('#projectArticle [data-screen]').forEach(button=>button.addEventListener('click',()=>{
+    openProjectImage(project,screens[Number(button.dataset.screen)],button,screens);
   }));
   if(push){
     if(changed || location.hash!==`#${slug(currentCategory)}/${id}`)setHistory(`${slug(currentCategory)}/${id}`);
@@ -894,11 +1087,37 @@ function selectProject(id,{push=false,focus=false}={}){
   if(focus)requestAnimationFrame(()=>one('#selectedProjectTitle')?.focus({preventScroll:true}));
 }
 
-function openProjectImage(project,media,button){
+function openProjectImage(project,media,button,screens=[]){
   if(dialog.open || !media)return;
   originatingImage=button;
-  one('#projectDiscipline').textContent=`${project.name} / ${media.caption}`;
-  one('#projectDetail').innerHTML=`<section class="viewer-shell"><h2 id="projectTitle" class="blank-title">${escapeText(project.name)} — ${escapeText(media.caption)}</h2><div class="viewer-art">${mediaMarkup(media,true)}</div></section>`;
+  const browse=screens.length>1;
+  const detail=one('#projectDetail');
+  detail.innerHTML=`<section class="viewer-shell${browse?' screen-viewer':''}">
+    <h2 id="projectTitle" class="blank-title"></h2>
+    <div class="viewer-art"></div>
+    ${browse?`<div class="screen-controls">
+      <button type="button" aria-label="Previous screen" data-step="-1">←</button>
+      <span aria-live="polite" aria-atomic="true"></span>
+      <button type="button" aria-label="Next screen" data-step="1">→</button>
+    </div>`:''}
+  </section>`;
+  function show(image){
+    media=image;
+    one('#projectDiscipline').textContent=`${project.name} / ${image.caption}`;
+    one('#projectTitle').textContent=`${project.name} — ${image.caption}`;
+    detail.querySelector('.viewer-art').innerHTML=mediaMarkup(image,true);
+    if(browse)detail.querySelector('.screen-controls span').textContent=`${image.index+1} / ${screens.length}`;
+  }
+  if(browse){
+    const step=amount=>show(screens[(media.index+amount+screens.length)%screens.length]);
+    detail.querySelectorAll('[data-step]').forEach(control=>control.addEventListener('click',()=>step(Number(control.dataset.step))));
+    dialog.onkeydown=event=>{
+      if(event.key!=='ArrowRight'&& event.key!=='ArrowLeft')return;
+      event.preventDefault();
+      step(event.key==='ArrowRight'?1:-1);
+    };
+  }
+  show(media);
   dialog.showModal();dialog.scrollTop=0;
   one('#closeProject').focus({preventScroll:true});
 }
@@ -912,6 +1131,12 @@ async function closeProject(){
 }
 
 one('#closeProject').addEventListener('click',closeProject);
+dialog.addEventListener('close',()=>{
+  if(dialog.open)return;
+  dialog.onkeydown=null;
+  one('#projectDetail').replaceChildren();
+  originatingImage=null;
+});
 dialog.addEventListener('cancel',event=>{event.preventDefault();closeProject();});
 
 // Data and controllers are ready before resolving a direct case-study URL.
