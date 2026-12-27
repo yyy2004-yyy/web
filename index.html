@@ -202,6 +202,24 @@ body.is-content .naeo-home{display:none!important}
 .case-study:has(.case-screens) .project-introduction{column-gap:var(--panel-gap)}
 .case-study:has(.case-screens) .project-introduction h2{margin-inline-start:-.08em}
 .case-study:has(.case-screens) .project-copy{max-width:none}
+.case-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--panel-gap);align-items:baseline;margin-bottom:clamp(20px,2.4cqw,40px)}
+.case-intro h3{font-size:clamp(18px,1.65cqw,26px);line-height:1.2;letter-spacing:-.025em;font-weight:500}
+.case-scenes+.case-intro{margin-top:clamp(36px,5cqw,84px)}
+.story-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--panel-gap)}
+.story-grid button{display:block;min-width:0;cursor:zoom-in}
+.story-crop{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:var(--ratio)}
+.story-crop img,.viewer-art .story-crop img{position:absolute;display:block;left:var(--left);top:var(--top);width:var(--sheet-width);height:auto;max-width:none}
+.viewer-art:has(.story-crop){container-type:size}
+.viewer-art .story-crop{width:min(100%,calc(100cqh * var(--ratio)))}
+@container (max-width:1079px){
+  .story-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:749px){
+  .case-intro{grid-template-columns:1fr;gap:12px}
+}
+@container (max-width:600px){
+  .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .case-screens,.case-breakdown{container-type:inline-size}
 .case-breakdown{margin:0}
 .breakdown-image{display:block;width:100%;cursor:zoom-in}
@@ -695,16 +713,44 @@ const projectData = [
     },{
       src:'./studio-assets/projects/even/pathsense-exploded.png', caption:'PathSense', note:'Exploded view',
       alt:'PathSense front cover, inner frame, circuit board, battery, clip housing and assembled sensor, in order.',
-      width:2172, height:724, placement:'afterOverview', splitAt:1022
+      width:2172, height:724, placement:'final', splitAt:1022,
+      intro:{
+        title:'Data & trust',
+        description:'A route can be a good fit even if nobody has checked it recently. In the prototype, “92% match” describes how well a route meets someone’s needs. “Verified 12 minutes ago” tells them when the community last checked it.',
+        detail:'**PathSense** is an optional sensor that clips onto wheelchairs, walkers and strollers. It measures changes in slope, surface roughness, vibration and ground level. **EVEN** combines these readings with community reports and map data to identify possible barriers. The sensor itself does not choose a route.'
+      }
     },{
       src:'./studio-assets/projects/even/stroller.png', caption:'Stroller',
       alt:'A person checks the EVEN route on a phone beside a sensor clipped to a stroller handle.',
-      width:1376, height:864, placement:'closing'
+      width:1376, height:864, placement:'field'
     },{
       src:'./studio-assets/projects/even/rollator.png', caption:'Rollator',
       alt:'A woman approaches a curb ramp with PathSense attached to the frame of her rollator.',
-      width:735, height:552, placement:'closing'
+      width:735, height:552, placement:'field'
     }],
+    storyboard:{
+      src:'./studio-assets/projects/even/storyboard.png', width:1961, height:865,
+      frameWidth:424, frameHeight:402,
+      title:'Journey storyboard',
+      intro:{
+        title:'Background & research',
+        description:'I asked people to describe a recent trip. One participant checked Google Maps, looked up station information separately and sometimes still had to ask if the elevator was working. When a route was blocked, the uncertainty continued. Would the detour have the same problem?'
+      },
+      note:'An early warning gives a wheelchair user time to compare detours.',
+      // Each origin sits just outside the original pencil border.
+      frames:[
+        {x:52, y:11, caption:'Planning at home', alt:'A wheelchair user checks EVEN on her phone before leaving home.'},
+        {x:544, y:10, caption:'Comparing routes', alt:'She reviews the available routes and their elevation profiles.'},
+        {x:996, y:8, caption:'On the way', alt:'She follows the route with her phone mounted on her wheelchair.'},
+        {x:1488, y:7, caption:'A barrier ahead', alt:'The sidewalk ahead is obstructed and EVEN displays an alert.'},
+        {x:53, y:425, caption:'Considering a detour', alt:'She compares the original path with an alternative on the map.'},
+        {x:545, y:425, caption:'Reviewing the route', alt:'She checks the updated route on her phone.'}
+      ]
+    },
+    testing:{
+      title:'Testing & refinement',
+      description:'During testing, people wanted to know why a route suited them and to hear about barriers sooner. They also wanted to keep their eyes on the street. The revised design explains each recommendation, flags obstacles earlier and offers voice prompts, vibration cues and lock-screen directions.'
+    },
     screenGroups:[
       {
         title:'Getting started', tone:'mist',
@@ -723,6 +769,10 @@ const projectData = [
       },
       {
         title:'Route comparison', tone:'pine',
+        intro:{
+          title:'Designing the journey',
+          description:'Before leaving, travelers can weigh a few extra minutes against a gentler slope or a step-free crossing. On the move, they can follow directions by sound or touch. After arrival, they can confirm what they encountered so the next traveler has more recent information.'
+        },
         note:'The step-free route takes three minutes longer than the fastest option.',
         screens:[
           {src:'./studio-assets/projects/even/screens/2.png',caption:'Plan a trip',alt:'Three routes on a map with filters for steps, surface and slope.'},
@@ -755,8 +805,7 @@ const projectData = [
         ]
       }
     ],
-    description:'**EVEN is a community-powered navigation app that recommends routes based on each user’s access needs and current road conditions.** It compares route compatibility, highlights known barriers, communicates data confidence, and provides **low-attention guidance** during travel.\n\nAn optional modular sensor can be attached to compatible wheeled devices to detect changes in slope, surface quality, and ground level. After each journey, users can confirm detected conditions, helping improve shared route data for future travelers.',
-    detailNote:'PathSense is an optional compact sensor designed to attach to wheeled **mobility devices** and **everyday equipment**. It detects changes in **slope**, surface **roughness**, **vibration**, and **ground level** while the user travels. The sensor **sends** raw data to the **EVEN app**, where it is combined with community **reports** and **existing** map information to identify possible barriers and **improve** route guidance. PathSense supports the system but does **not** make route decisions **independently.**'
+    description:'**EVEN is a community-powered navigation app that recommends routes based on each user’s access needs and current road conditions.** It helps travelers compare routes, anticipate barriers and follow directions without constantly checking their phones.'
   },
   { id:'the-root-line', name:'The Root Line', year:2026, categories:['Graphic','UX/UI'], type:'Physical & digital systems', art:'root', description:'A project connecting physical and digital touchpoints.' },
   { id:'mugwort', name:'mugwort', year:2026, categories:['Graphic'], type:'Packaging / 3D', workingTitle:true, description:'Project images and details to be added.' },
@@ -945,7 +994,10 @@ function mediaFor(project,category){
 
 function mediaMarkup(media,priority=false){
   const dimensions=media.width&&media.height?` width="${media.width}" height="${media.height}"`:'';
-  return `<img src="${media.src}" alt="${escapeText(media.alt)}"${dimensions} decoding="${priority?'sync':'async'}" ${priority?'fetchpriority="high"':'loading="lazy"'}>`;
+  const img=`<img src="${media.src}" alt="${escapeText(media.alt)}"${dimensions} decoding="${priority?'sync':'async'}" ${priority?'fetchpriority="high"':'loading="lazy"'}>`;
+  if(!media.crop)return img;
+  const {x,y,width,height}=media.crop;
+  return `<span class="story-crop" style="--ratio:${width/height};--sheet-width:${100*media.width/width}%;--left:${-100*x/width}%;--top:${-100*y/height}%">${img}</span>`;
 }
 
 function mediaFigure(media,lead=false){
@@ -973,18 +1025,38 @@ function projectDescription(text){
   }).join('');
 }
 
+function caseIntro(copy){
+  if(!copy)return '';
+  return `<div class="case-intro">
+    <h3>${escapeText(copy.title)}</h3>
+    <div class="project-copy">
+      ${projectDescription(copy.description)}
+      ${copy.detail?`<div class="project-detail-note">${projectDescription(copy.detail)}</div>`:''}
+    </div>
+  </div>`;
+}
+
+function storyGallery(story,frames){
+  if(!frames.length)return '';
+  return `${caseIntro(story.intro)}
+  <figure class="case-story" aria-labelledby="storyTitle">
+    <div class="story-grid">${frames.map(frame=>`<button type="button" data-frame="${frame.index}" aria-label="View sketch ${frame.index+1} — ${escapeText(frame.caption)} fullscreen">${mediaMarkup(frame)}</button>`).join('')}</div>
+    <figcaption class="case-legend"><span id="storyTitle">${escapeText(story.title)}</span>${story.note?`<span>${escapeText(story.note)}</span>`:''}</figcaption>
+  </figure>`;
+}
+
 // The contact sheet and the large compositions share one reading order and viewer.
 function screenButton(screen){
   return `<button type="button" class="case-phone" data-screen="${screen.index}" aria-label="View ${escapeText(screen.caption)} fullscreen">${mediaMarkup(screen)}</button>`;
 }
 
-function screenGallery(groups,media){
+function screenGallery(groups,media,storyboard,testing){
   if(!groups?.length)return '';
   const screens=groups.flatMap(group=>group.screens);
-  const afterOverview=media.filter(item=>item.placement==='afterOverview');
-  const closing=media.filter(item=>item.placement==='closing');
+  const field=media.filter(item=>item.placement==='field');
+  const finalMedia=media.filter(item=>item.placement==='final');
   // Columns follow the original photo ratios so the row has one height without cropping.
-  const columns=closing.map(item=>`${item.width/item.height}fr`).join(' ');
+  const columns=field.map(item=>`${item.width/item.height}fr`).join(' ');
   // Offset the outer stacks by half a phone, leaving the frame of every device intact.
   const stacks=[1,2,3,3,3,2,1];
   let offset=0;
@@ -998,16 +1070,19 @@ function screenGallery(groups,media){
       <div class="case-sheet">${overview}</div>
       <figcaption class="case-legend"><span>Interface overview</span><span>${screens.length} screens</span></figcaption>
     </figure>
-    ${afterOverview.map(item=>mediaFigure(item)).join('')}
-    ${groups.map(group=>`<figure class="case-group">
+    ${storyboard}
+    ${groups.map(group=>`${caseIntro(group.intro)}
+    <figure class="case-group">
       <div class="case-frames case-${group.tone}" data-count="${group.screens.length}">
         ${group.screens.map(screen=>`<div class="case-frame">${screenButton(screen)}</div>`).join('')}
       </div>
       <figcaption class="case-legend"><span>${escapeText(group.title)}</span>${group.note?`<span>${escapeText(group.note).replace(/\n/g,'<br>')}</span>`:''}</figcaption>
     </figure>`).join('')}
-    ${closing.length?`<div class="case-scenes" style="grid-template-columns:${columns}">
-      ${closing.map(item=>mediaFigure(item)).join('')}
+    ${caseIntro(testing)}
+    ${field.length?`<div class="case-scenes" style="grid-template-columns:${columns}">
+      ${field.map(item=>mediaFigure(item)).join('')}
     </div>`:''}
+    ${finalMedia.map(item=>caseIntro(item.intro)+mediaFigure(item)).join('')}
   </section>`;
 }
 
@@ -1048,6 +1123,11 @@ function selectProject(id,{push=false,focus=false}={}){
   selectedProject=project;
   selectedMedia=mediaFor(project,currentCategory);
   const supporting=selectedMedia.slice(1).filter(media=>!media.placement);
+  const story=project.storyboard;
+  const frames=story?.frames.map(({x,y,caption,alt},index)=>({
+    src:story.src,width:story.width,height:story.height,caption,alt,index,
+    crop:{x,y,width:story.frameWidth,height:story.frameHeight}
+  }))||[];
   const screens=[];
   const groups=project.screenGroups?.map(group=>({...group,screens:group.screens.map(image=>{
     const screen={...image,width:628,height:1269,index:screens.length};
@@ -1061,12 +1141,11 @@ function selectProject(id,{push=false,focus=false}={}){
       <div class="project-heading">${projectYear(project)===null?'':`<p class="project-case-year">${projectYear(project)}</p>`}<h2 id="selectedProjectTitle" tabindex="-1">${escapeText(project.name)}</h2></div>
       <div class="project-copy">
         ${projectDescription(project.description)}
-        ${project.detailNote?`<div class="project-detail-note">${projectDescription(project.detailNote)}</div>`:''}
         <p class="project-discipline">${escapeText(project.type)}</p>
         ${selectedMedia.some(media=>media.reference)?'<p class="project-preview-note">Reference photographs for layout preview.</p>':''}
       </div>
     </section>
-    ${screenGallery(groups,selectedMedia)}
+    ${screenGallery(groups,selectedMedia,storyGallery(story,frames),project.testing)}
     ${supporting.length?`<section class="project-process" aria-labelledby="processTitle">
       <h3 id="processTitle">Process &amp; details</h3>
       <div class="project-supporting-grid">${supporting.map(media=>mediaFigure(media)).join('')}</div>
@@ -1078,6 +1157,9 @@ function selectProject(id,{push=false,focus=false}={}){
   }));
   all('#projectArticle [data-screen]').forEach(button=>button.addEventListener('click',()=>{
     openProjectImage(project,screens[Number(button.dataset.screen)],button,screens);
+  }));
+  all('#projectArticle [data-frame]').forEach(button=>button.addEventListener('click',()=>{
+    openProjectImage(project,frames[Number(button.dataset.frame)],button,frames);
   }));
   if(push){
     if(changed || location.hash!==`#${slug(currentCategory)}/${id}`)setHistory(`${slug(currentCategory)}/${id}`);
@@ -1091,14 +1173,15 @@ function openProjectImage(project,media,button,screens=[]){
   if(dialog.open || !media)return;
   originatingImage=button;
   const browse=screens.length>1;
+  const kind=media.crop?'sketch':'screen';
   const detail=one('#projectDetail');
   detail.innerHTML=`<section class="viewer-shell${browse?' screen-viewer':''}">
     <h2 id="projectTitle" class="blank-title"></h2>
     <div class="viewer-art"></div>
     ${browse?`<div class="screen-controls">
-      <button type="button" aria-label="Previous screen" data-step="-1">←</button>
+      <button type="button" aria-label="Previous ${kind}" data-step="-1">←</button>
       <span aria-live="polite" aria-atomic="true"></span>
-      <button type="button" aria-label="Next screen" data-step="1">→</button>
+      <button type="button" aria-label="Next ${kind}" data-step="1">→</button>
     </div>`:''}
   </section>`;
   function show(image){
