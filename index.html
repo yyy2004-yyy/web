@@ -579,7 +579,7 @@ body.is-content .naeo-home{display:none!important}
 
  <h1 id="contactTitle" class="blank-title" tabindex="-1">Contact</h1>
  <div class="contact-center">
-  <svg class="contact-pieces" viewBox="0 0 600 99" aria-hidden="true" focusable="false">
+  <svg class="contact-pieces" viewBox="0 0 600 99" focusable="false">
    <g class="contact-tile" style="--match-color:#da343f">
     <rect x="0" width="89" height="99" fill="transparent"/>
     <g class="contact-shape"><g transform="translate(47 49) rotate(-12)"><path d="M0-13C-19-48-61-19-28 13L0 38 28 13C61-19 19-48 0-13Z"/></g></g>
@@ -592,10 +592,10 @@ body.is-content .naeo-home{display:none!important}
     <rect x="170" width="84" height="99" fill="transparent"/>
     <g class="contact-shape"><g transform="translate(210 49) rotate(22)"><circle r="36"/><circle r="14" fill="#fff"/></g></g>
    </g>
-   <g class="contact-tile" style="--match-color:#f49e14">
+   <a class="contact-tile contact-envelope" style="--match-color:#f49e14" aria-label="Write to Yuehao" rel="noopener noreferrer">
     <rect x="254" width="90" height="99" fill="transparent"/>
     <g class="contact-shape"><g transform="translate(299 49) rotate(-7)"><rect x="-40" y="-28" width="80" height="56" rx="3"/><path d="M-40-22 0 5 40-22" fill="none" stroke="#fff" stroke-width="4.5"/></g></g>
-   </g>
+   </a>
    <g class="contact-tile" style="--match-color:#bdd040">
     <rect x="344" width="85" height="99" fill="transparent"/>
     <g class="contact-shape"><g transform="translate(388 49) rotate(10)"><circle cx="-16" cy="-16" r="21"/><circle cx="16" cy="-16" r="21"/><circle cx="-16" cy="16" r="21"/><circle cx="16" cy="16" r="21"/><circle r="9" fill="#fff"/></g></g>
@@ -609,8 +609,9 @@ body.is-content .naeo-home{display:none!important}
     <g class="contact-shape"><g transform="translate(551 49) rotate(13)"><circle r="36"/><g fill="#fff"><ellipse cx="-9" cy="-9" rx="3.8" ry="8"/><ellipse cx="9" cy="-9" rx="3.8" ry="8"/></g><path d="M-20 5Q0 34 20 5" stroke="#fff" stroke-width="4.5" fill="none"/></g></g>
    </g>
   </svg>
-  <a class="contact-mail" href="mailto:xieyuehao2004@gmail.com?subject=Portfolio%20inquiry"><span>xieyuehao2004@gmail.com</span><span aria-hidden="true">↗</span></a>
+  <a class="contact-mail" href="mailto:xieyuehao2004@gmail.com?subject=Portfolio%20inquiry" rel="noopener noreferrer"><span>xieyuehao2004@gmail.com</span><span aria-hidden="true">↗</span></a>
   <div class="contact-links">
+   <a class="contact-mail-alt" href="https://mail.google.com/mail/u/0/?view=cm&amp;fs=1&amp;tf=1&amp;to=xieyuehao2004%40gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener noreferrer"><span>Gmail</span> <span aria-hidden="true">↗</span></a>
    <a href="https://www.linkedin.com/in/yuehao-xie19/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
    <a href="./studio-assets/Yuehao-Xie-Resume.pdf" download="Yuehao-Xie-Resume.pdf">Résumé <span aria-hidden="true">↓</span></a>
   </div>
@@ -2134,6 +2135,33 @@ setHistory(openingRoute,true);
     strip.addEventListener('pointerup',event=>{if(event.pointerType!=='mouse')clear();});
   }
   window.addEventListener('blur',clear);
+
+  // A desktop browser may have no mailto handler. Keep both compose options available.
+  const mail=document.querySelector('.contact-mail');
+  const envelope=document.querySelector('.contact-envelope');
+  const alternate=document.querySelector('.contact-mail-alt');
+  const appUrl=mail.getAttribute('href');
+  // Carry the draft through sign-in instead of losing it on Gmail's welcome page.
+  const gmailUrl='https://accounts.google.com/ServiceLogin?service=mail&continue='+
+    encodeURIComponent(alternate.getAttribute('href'));
+  const touchDevice=window.matchMedia('(hover: none) and (pointer: coarse)');
+  function setComposeLink(link,useApp){
+    link.setAttribute('href',useApp ? appUrl : gmailUrl);
+    if(useApp)link.removeAttribute('target');
+    else link.setAttribute('target','_blank');
+  }
+  function syncComposeLinks(){
+    const useApp=touchDevice.matches;
+    setComposeLink(mail,useApp);
+    setComposeLink(envelope,useApp);
+    setComposeLink(alternate,!useApp);
+    mail.title=useApp ? 'Open in your mail app' : 'Compose in Gmail';
+    envelope.setAttribute('aria-label','Write to Yuehao in '+(useApp ? 'your mail app' : 'Gmail'));
+    alternate.firstElementChild.textContent=useApp ? 'Gmail' : 'Mail app';
+  }
+  syncComposeLinks();
+  touchDevice.addEventListener('change',syncComposeLinks);
+
   const clock=document.querySelector('.contact-time time');
   const newYork=new Intl.DateTimeFormat('en-US',{
     timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true
