@@ -345,84 +345,82 @@ body.is-content .naeo-home{display:none!important}
 .info-page .naeo-header{position:fixed}
 .info-page .naeo-header a[aria-current=page]{text-decoration:underline;text-underline-offset:3px}
 .info-layout{display:grid;grid-template-columns:var(--header-first,25%) minmax(0,1fr);align-items:start;margin:0 calc(18px * var(--n)) 0 calc(10px * var(--n));padding-top:calc(52px * var(--n));padding-bottom:20px}
-.info-aside{position:sticky;top:calc(52px * var(--n));padding-right:24px;font-size:max(16px,calc(20px * var(--n)));line-height:1.25}
-.info-page-label{font:inherit}
-.info-aside-copy{margin-top:42px}
-.info-main{min-width:0;container-type:inline-size}
-.info-masthead{padding-top:clamp(30px,4.7vw,80px);padding-bottom:clamp(48px,6vw,94px)}
-.info-title{margin-left:-.045em;font-family:Helvetica,Arial,'PingFang SC','Hiragino Sans GB',sans-serif;font-size:clamp(64px,15cqw,200px);font-weight:900;line-height:.92;letter-spacing:-.055em;white-space:nowrap;outline:none}
-.info-subtitle{margin-top:22px;font-size:clamp(16px,1.45vw,20px);line-height:1.4}
-.info-section{display:grid;grid-template-columns:var(--header-second,25%) minmax(0,1fr);align-items:start}
-.info-label{font:500 max(16px,calc(18px * var(--n)))/1.35 Helvetica,Arial,'PingFang SC','Hiragino Sans GB',sans-serif;padding-right:24px}
-.info-statement{font-size:clamp(36px,4.5vw,72px);font-weight:500;line-height:1.04;letter-spacing:-.05em}
-.info-prose{max-width:640px;margin-top:32px;font-size:clamp(18px,1.45vw,21px);font-weight:400;line-height:1.5;letter-spacing:-.015em}
-.info-prose p+p{margin-top:20px}
-.about-practice{margin-top:72px}
-.about-practice>.info-label{padding-top:20px}
-.practice-row{display:grid;grid-template-columns:1fr minmax(165px,34%);align-items:center;gap:24px;padding:20px 0 24px;border-top:1px solid #000}
-.practice-row>span:first-child{font-size:clamp(28px,3vw,48px);line-height:1.1;letter-spacing:-.045em}
-.practice-row>span:last-child{font-size:16px;font-weight:400;line-height:1.4}
-.practice-row:hover>span:first-child,.practice-row:focus-visible>span:first-child{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.info-footer{display:flex;justify-content:space-between;gap:24px;margin-top:64px;padding-top:16px;border-top:1px solid #000;font-size:16px;line-height:1.3}
-.info-footer a:hover,.info-footer a:focus-visible{text-decoration:underline;text-underline-offset:3px}
-.contact-page .info-main{display:flex;flex-direction:column;min-height:calc(100svh - 72px * var(--n))}
-.contact-page .info-title{font-size:clamp(64px,16.8cqw,224px)}
-.contact-details{margin-bottom:28px}
-.contact-row{padding:24px 0 28px;border-top:1px solid #000}
-.contact-row>.info-label{padding-top:7px}
-.contact-value{display:inline-block;max-width:100%;font-size:clamp(28px,4.2vw,64px);font-weight:500;line-height:1.08;letter-spacing:-.045em;overflow-wrap:anywhere}
-.contact-profile:hover,.contact-profile:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.contact-pending{color:#777}
-.contact-caption{margin-top:14px;font-size:16px;line-height:1.4;font-weight:400}
-.contact-web-body{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:20px 28px;padding-top:4px}
-.contact-web-address{font-size:clamp(22px,2.3vw,34px);line-height:1.2;letter-spacing:-.035em}
-.contact-copy-control{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;font-size:16px;line-height:1.4}
-.copy-portfolio-link{font:inherit;text-decoration:underline;text-underline-offset:4px}
-.copy-portfolio-status{font-weight:400}
-.copy-portfolio-status:empty{display:none}
-.info-page button:focus-visible{outline:1px solid #000;outline-offset:4px}
-.contact-page .info-footer{margin-top:auto}
-@media(prefers-reduced-motion:no-preference){
- .info-page:not([hidden]) .info-masthead,.info-page:not([hidden]) .info-section{animation:info-enter .48s cubic-bezier(.22,.61,.36,1) both}
- .info-page:not([hidden]) .info-section{animation-delay:.07s}
- @keyframes info-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.about-portrait{width:min(calc(100% - 18px),320px);aspect-ratio:1}
+.about-portrait:empty{display:none}
+.about-portrait img{display:block;width:100%;height:100%;object-fit:contain}
+.about-page .info-layout{
+ min-height:100svh;box-sizing:border-box;align-items:center;
+ padding-block:calc(52px * var(--n)) max(42px,env(safe-area-inset-bottom));
 }
-@media(max-width:1024px) and (min-width:769px){
- .info-section{grid-template-columns:1fr;gap:20px}
- .practice-row{grid-template-columns:1fr minmax(165px,40%)}
- .about-practice>.info-label,.contact-row>.info-label{padding-top:0}
- .about-practice{margin-top:48px}
+.about-pieces{
+ display:block;justify-self:center;width:min(55vw,116svh,1020px);max-width:100%;
+ height:auto;aspect-ratio:11/5;overflow:visible;touch-action:pan-y pinch-zoom;
+ color:#090909;user-select:none;-webkit-user-select:none;
+}
+.about-portrait:empty + .about-pieces{grid-column:1/-1}
+.about-tile [href="#about-disc"]{--match-color:#da343f}
+.about-tile [href="#about-ring"]{--match-color:#f26fa9}
+.about-tile [href="#about-diamond"]{--match-color:#5569e5}
+.about-tile [href="#about-cross"]{--match-color:#bdd040}
+.about-tile [href="#about-star"]{--match-color:#f49e14}
+.about-tile [href="#about-squares"]{--match-color:#ef6234}
+.info-page button:focus-visible{outline:1px solid #000;outline-offset:4px}
+
+/* The seven contact marks share the matching game's scale and offset ink. */
+.contact-center{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:100vh;min-height:100svh;box-sizing:border-box;
+ padding:calc(56px * var(--n)) 3vw calc(48px + env(safe-area-inset-bottom));
+ color:#090909;letter-spacing:-.025em;
+}
+.contact-pieces{
+ width:min(51vw,88svh);height:auto;aspect-ratio:600/99;overflow:visible;
+ touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+}
+.contact-shape{
+ pointer-events:none;fill:currentColor;transform-box:fill-box;transform-origin:center;
+ filter:drop-shadow(0 0 0 transparent);
+ transition:fill 200ms ease,transform 160ms ease,filter 200ms ease;
+}
+:is(.contact-tile,.about-tile).is-hovered .contact-shape{
+ fill:var(--match-color);transform:scale(1.06);
+ filter:drop-shadow(4px 3px 0 #9fd7cf);
+}
+.contact-page .contact-mail,.contact-page .contact-mail:visited{
+ display:inline-flex;align-items:baseline;gap:.15em;max-width:100%;min-height:44px;
+ margin-top:min(1.8vw,3svh);font-size:min(6.1vw,10.5svh);font-weight:700;
+ line-height:1.12;letter-spacing:-.066em;color:inherit;white-space:nowrap;
+}
+.contact-mail span[aria-hidden]{font-size:.83em;font-weight:500}
+.contact-page .contact-mail:is(:hover,:focus-visible) span:first-child{
+ text-decoration:underline;text-underline-offset:.13em;text-decoration-thickness:.055em;
+}
+.contact-links{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+ gap:.5em 3.4vw;margin-top:min(4.6vw,8svh);font-size:clamp(12px,1.75vw,18px);
+}
+.contact-links a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
+.contact-time{
+ position:absolute;right:calc(18px * var(--n));bottom:calc(14px + env(safe-area-inset-bottom));
+ display:flex;gap:.65em;align-items:baseline;
+ font-size:clamp(13px,1.1vw,16px);line-height:1.2;letter-spacing:-.02em;
+ white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 @media(max-width:768px){
- .info-layout{display:block;margin:0 10px;padding-top:60px;padding-bottom:18px}
- .info-aside{position:static;display:flex;justify-content:space-between;gap:20px;padding-right:0;font-size:16px;line-height:1.35}
- .info-aside-copy{margin:0;text-align:right}
- .info-main{width:100%}
- .info-masthead{padding-top:52px;padding-bottom:42px}
- .info-title{font-size:clamp(52px,15.1cqw,116px)}
- .info-subtitle{max-width:26em;margin-top:18px;font-size:16px}
- .info-section{grid-template-columns:1fr;gap:20px}
- .info-label{font-size:16px;padding-right:0}
- .info-statement{font-size:clamp(36px,7.8vw,54px);line-height:1.08}
- .info-prose{max-width:36em;margin-top:24px;font-size:18px;line-height:1.5}
- .info-prose p+p{margin-top:18px}
- .about-practice{margin-top:46px;gap:18px}
- .about-practice>.info-label{padding-top:0}
- .practice-row{grid-template-columns:1fr minmax(140px,43%);gap:18px;padding:18px 0 20px}
- .practice-row>span:first-child{font-size:clamp(26px,6vw,36px)}
- .practice-row>span:last-child{font-size:15px}
- .info-footer{margin-top:38px;font-size:15px;padding-top:14px}
- .contact-page .info-main{min-height:calc(100svh - 130px)}
- .contact-page .info-title{font-size:clamp(56px,16.8cqw,132px)}
- .contact-page .info-masthead{padding-top:56px;padding-bottom:40px}
- .contact-row{gap:18px;padding:20px 0 24px}
- .contact-row>.info-label{padding-top:0}
- .contact-value{font-size:clamp(32px,8vw,50px)}
- .contact-caption{margin-top:10px;font-size:16px}
- .contact-web-body{gap:18px;padding-top:0}
- .contact-web-address{font-size:28px}
- .contact-copy-control{font-size:16px}
- .contact-page .info-footer{margin-top:auto}
+ .contact-time{right:10px}
+ .about-page .info-layout{grid-template-columns:1fr;margin:0 10px;padding-top:60px;gap:32px;align-content:center}
+ .about-pieces{width:min(89vw,126svh)}
+ .about-portrait{width:min(42vw,200px)}
+}
+@media(max-width:540px){
+ .contact-pieces{width:62vw}
+ .contact-page .contact-mail,.contact-page .contact-mail:visited{font-size:7.2vw;align-items:center}
+ .contact-links{font-size:clamp(12px,3.2vw,15px)}
+ .contact-links a{display:inline-flex;gap:.25em;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .contact-shape{transition:none}
+ :is(.contact-tile,.about-tile).is-hovered .contact-shape{transform:none}
 }
 
 /* No desktop rules: the snow study lives only beside the phone work title. */
@@ -524,36 +522,40 @@ body.is-content .naeo-home{display:none!important}
   </nav>
 </header>
 
+ <h1 id="aboutTitle" class="blank-title" tabindex="-1">About</h1>
  <div class="info-layout">
-  <aside class="info-aside">
-   <p class="info-page-label">ABOUT</p>
-   <p class="info-aside-copy">The person<br>behind the work.</p>
-  </aside>
-  <div class="info-main">
-   <header class="info-masthead">
-    <h1 id="aboutTitle" class="info-title" tabindex="-1">YUEHAO XIE</h1>
-    <p class="info-subtitle">Graphic design, illustration &amp; user experiences.</p>
-   </header>
-   <section class="info-section about-introduction" aria-labelledby="practiceTitle">
-    <h2 id="practiceTitle" class="info-label">A LITTLE ABOUT ME</h2>
-    <div class="info-section-body">
-     <p class="info-statement">Images, identities<br>&amp; experiences.</p>
-     <div class="info-prose">
-      <p>I’m Yuehao Xie. My work brings together graphic design, illustration and UX/UI, moving between physical and digital spaces.</p>
-      <p>This portfolio is a collection of projects, process and visual experiments — a place to share what I make, and how I think.</p>
-     </div>
-    </div>
-   </section>
-   <section class="info-section about-practice" aria-labelledby="areasTitle">
-    <h2 id="areasTitle" class="info-label">AREAS OF WORK</h2>
-    <div class="practice-list">
-     <a href="#graphic" data-route="graphic" class="practice-row"><span>Graphic</span><span>Identity, typography<br>&amp; visual systems.</span></a>
-     <a href="#illustration" data-route="illustration" class="practice-row"><span>Illustration</span><span>Observations, drawings<br>&amp; visual stories.</span></a>
-     <a href="#uxui" data-route="uxui" class="practice-row"><span>UX/UI</span><span>Interfaces, experiences<br>&amp; connected systems.</span></a>
-    </div>
-   </section>
-   <footer class="info-footer"><span>YUEHAO XIE</span><a href="#contact" data-route="contact">LET’S TALK</a></footer>
-  </div>
+  <div class="about-portrait"></div>
+  <svg class="about-pieces" viewBox="0 0 1100 500" aria-hidden="true" focusable="false">
+   <defs>
+    <path id="about-disc" d="M50 13a37 37 0 1 1 0 74a37 37 0 1 1 0-74Z"/>
+    <path id="about-ring" fill-rule="evenodd" d="M50 10a40 40 0 1 1 0 80a40 40 0 1 1 0-80ZM50 29a21 21 0 1 0 0 42a21 21 0 1 0 0-42Z"/>
+    <path id="about-diamond" d="M50 5 95 50 50 95 5 50Z"/>
+    <path id="about-cross" d="M35 10H65V35H90V65H65V90H35V65H10V35H35Z"/>
+    <path id="about-star" d="M50 4 61 29 86 14 71 39 96 50 71 61 86 86 61 71 50 96 39 71 14 86 29 61 4 50 29 39 14 14 39 29Z"/>
+    <path id="about-squares" d="M11 11H43V43H11ZM57 11H89V43H57ZM11 57H43V89H11ZM57 57H89V89H57Z"/>
+    <rect id="about-cell" width="100" height="100" fill="transparent"/>
+   </defs>
+   <g class="about-letter">
+    <g class="about-tile" transform="translate(0 0)"><use href="#about-cell"/><use class="contact-shape" href="#about-star"/></g>
+    <g class="about-tile" transform="translate(400 0)"><use href="#about-cell"/><use class="contact-shape" href="#about-disc"/></g>
+    <g class="about-tile" transform="translate(100 100)"><use href="#about-cell"/><use class="contact-shape" href="#about-ring"/></g>
+    <g class="about-tile" transform="translate(300 100)"><use href="#about-cell"/><use class="contact-shape" href="#about-cross"/></g>
+    <g class="about-tile" transform="translate(200 200)"><use href="#about-cell"/><use class="contact-shape" href="#about-diamond"/></g>
+    <g class="about-tile" transform="translate(200 300)"><use href="#about-cell"/><use class="contact-shape" href="#about-squares"/></g>
+    <g class="about-tile" transform="translate(200 400)"><use href="#about-cell"/><use class="contact-shape" href="#about-disc"/></g>
+   </g>
+   <g class="about-letter" transform="translate(600 0)">
+    <g class="about-tile" transform="translate(0 0)"><use href="#about-cell"/><use class="contact-shape" href="#about-squares"/></g>
+    <g class="about-tile" transform="translate(400 0)"><use href="#about-cell"/><use class="contact-shape" href="#about-ring"/></g>
+    <g class="about-tile" transform="translate(100 100)"><use href="#about-cell"/><use class="contact-shape" href="#about-diamond"/></g>
+    <g class="about-tile" transform="translate(300 100)"><use href="#about-cell"/><use class="contact-shape" href="#about-disc"/></g>
+    <g class="about-tile" transform="translate(200 200)"><use href="#about-cell"/><use class="contact-shape" href="#about-star"/></g>
+    <g class="about-tile" transform="translate(100 300)"><use href="#about-cell"/><use class="contact-shape" href="#about-disc"/></g>
+    <g class="about-tile" transform="translate(300 300)"><use href="#about-cell"/><use class="contact-shape" href="#about-squares"/></g>
+    <g class="about-tile" transform="translate(0 400)"><use href="#about-cell"/><use class="contact-shape" href="#about-cross"/></g>
+    <g class="about-tile" transform="translate(400 400)"><use href="#about-cell"/><use class="contact-shape" href="#about-diamond"/></g>
+   </g>
+  </svg>
  </div>
 </main>
 <main id="portfolioContact" class="empty-page info-page contact-page" aria-labelledby="contactTitle" hidden inert>
@@ -566,33 +568,45 @@ body.is-content .naeo-home{display:none!important}
   </nav>
 </header>
 
- <div class="info-layout">
-  <aside class="info-aside">
-   <p class="info-page-label">CONTACT</p>
-   <p class="info-aside-copy">A project,<br>a question,<br>a conversation.</p>
-  </aside>
-  <div class="info-main">
-   <header class="info-masthead">
-    <h1 id="contactTitle" class="info-title" tabindex="-1">LET’S TALK.</h1>
-    <p class="info-subtitle">Questions, collaborations and new ideas.</p>
-   </header>
-   <div class="contact-details">
-    <section class="info-section contact-row" aria-labelledby="emailTitle">
-     <h2 id="emailTitle" class="info-label">EMAIL</h2>
-     <div><p class="contact-value contact-pending">Email address</p><p class="contact-caption">To be added.</p></div>
-    </section>
-    <section class="info-section contact-row" aria-labelledby="githubTitle">
-     <h2 id="githubTitle" class="info-label">GITHUB</h2>
-     <div><a class="contact-value contact-profile" href="https://github.com/yyy2004-yyy" target="_blank" rel="noopener noreferrer">yyy2004-yyy</a><p class="contact-caption">Portfolio website &amp; experiments.</p></div>
-    </section>
-    <section class="info-section contact-row contact-website" aria-labelledby="websiteTitle">
-     <h2 id="websiteTitle" class="info-label">ON THE WEB</h2>
-     <div class="contact-web-body"><span class="contact-web-address">yuehao.pro</span><div class="contact-copy-control"><button type="button" class="copy-portfolio-link">Copy website link</button><span class="copy-portfolio-status" role="status" aria-live="polite"></span></div></div>
-    </section>
-   </div>
-   <footer class="info-footer"><a href="#about" data-route="about">ABOUT ME</a><a href="#graphic" data-route="graphic">VIEW WORK</a></footer>
+ <h1 id="contactTitle" class="blank-title" tabindex="-1">Contact</h1>
+ <div class="contact-center">
+  <svg class="contact-pieces" viewBox="0 0 600 99" aria-hidden="true" focusable="false">
+   <g class="contact-tile" style="--match-color:#da343f">
+    <rect x="0" width="89" height="99" fill="transparent"/>
+    <g class="contact-shape"><g transform="translate(47 49) rotate(-12)"><path d="M0-13C-19-48-61-19-28 13L0 38 28 13C61-19 19-48 0-13Z"/></g></g>
+   </g>
+   <g class="contact-tile" style="--match-color:#9bcfc9">
+    <rect x="89" width="81" height="99" fill="transparent"/>
+    <g class="contact-shape"><g transform="translate(130 51)"><path d="M0-46Q3-4 42 0Q3 4 0 46Q-4 4-42 0Q-4-4 0-46"/></g></g>
+   </g>
+   <g class="contact-tile" style="--match-color:#f26fa9">
+    <rect x="170" width="84" height="99" fill="transparent"/>
+    <g class="contact-shape"><g transform="translate(210 49) rotate(22)"><circle r="36"/><circle r="14" fill="#fff"/></g></g>
+   </g>
+   <g class="contact-tile" style="--match-color:#f49e14">
+    <rect x="254" width="90" height="99" fill="transparent"/>
+    <g class="contact-shape"><g transform="translate(299 49) rotate(-7)"><rect x="-40" y="-28" width="80" height="56" rx="3"/><path d="M-40-22 0 5 40-22" fill="none" stroke="#fff" stroke-width="4.5"/></g></g>
+   </g>
+   <g class="contact-tile" style="--match-color:#bdd040">
+    <rect x="344" width="85" height="99" fill="transparent"/>
+    <g class="contact-shape"><g transform="translate(388 49) rotate(10)"><circle cx="-16" cy="-16" r="21"/><circle cx="16" cy="-16" r="21"/><circle cx="-16" cy="16" r="21"/><circle cx="16" cy="16" r="21"/><circle r="9" fill="#fff"/></g></g>
+   </g>
+   <g class="contact-tile" style="--match-color:#5569e5">
+    <rect x="429" width="82" height="99" fill="transparent"/>
+    <g class="contact-shape"><g transform="translate(470 49) rotate(6)"><path d="M0-42L11-13 41-13 17 6 26 36 0 18-26 36-17 6-41-13-11-13Z"/></g></g>
+   </g>
+   <g class="contact-tile" style="--match-color:#ef6234">
+    <rect x="511" width="89" height="99" fill="transparent"/>
+    <g class="contact-shape"><g transform="translate(551 49) rotate(13)"><circle r="36"/><g fill="#fff"><ellipse cx="-9" cy="-9" rx="3.8" ry="8"/><ellipse cx="9" cy="-9" rx="3.8" ry="8"/></g><path d="M-20 5Q0 34 20 5" stroke="#fff" stroke-width="4.5" fill="none"/></g></g>
+   </g>
+  </svg>
+  <a class="contact-mail" href="mailto:xieyuehao2004@gmail.com?subject=Portfolio%20inquiry"><span>xieyuehao2004@gmail.com</span><span aria-hidden="true">↗</span></a>
+  <div class="contact-links">
+   <a href="https://www.linkedin.com/in/yuehao-xie19/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+   <a href="./studio-assets/Yuehao-Xie-Resume.pdf" download="Yuehao-Xie-Resume.pdf">Résumé <span aria-hidden="true">↓</span></a>
   </div>
  </div>
+ <footer class="contact-time"><span>New York</span><time></time></footer>
 </main>
 <dialog id="projectIndexDialog" aria-labelledby="projectIndexTitle" aria-modal="true">
  <header class="project-menu-header"><button type="button" data-work-toggle aria-controls="projectIndexDialog" aria-expanded="false">WORK</button><button type="button" id="closeProjectIndex" aria-label="Close project menu">Close</button></header>
@@ -2089,20 +2103,49 @@ setHistory(openingRoute,true);
   });
 })();
 </script><script data-info-pages>(function(){
-  const button=document.querySelector('.copy-portfolio-link');
-  const status=document.querySelector('.copy-portfolio-status');
-  if(!button || !status)return;
-  let clearStatus;
-  button.addEventListener('click',async()=>{
-    clearTimeout(clearStatus);
-    try{
-      await navigator.clipboard.writeText('https://yuehao.pro/');
-      status.textContent='Copied.';
-    }catch(_){
-      status.textContent='https://yuehao.pro/';
-    }
-    clearStatus=setTimeout(()=>{status.textContent='';},4000);
+  let active=null;
+  function highlight(next){
+    if(next===active)return;
+    active?.classList.remove('is-hovered');
+    next?.classList.add('is-hovered');
+    active=next;
+  }
+  function track(event){
+    if(!event.isPrimary)return;
+    // Touch capture keeps event.target on the first tile throughout a swipe.
+    const hit=document.elementFromPoint(event.clientX,event.clientY);
+    highlight(hit && event.currentTarget.contains(hit) ? hit.closest('.contact-tile,.about-tile') : null);
+  }
+  const clear=()=>highlight(null);
+  for(const strip of document.querySelectorAll('.contact-pieces,.about-pieces')){
+    strip.addEventListener('pointerdown',track);
+    strip.addEventListener('pointermove',track);
+    strip.addEventListener('pointerleave',clear);
+    strip.addEventListener('pointercancel',clear);
+    strip.addEventListener('pointerup',event=>{if(event.pointerType!=='mouse')clear();});
+  }
+  window.addEventListener('blur',clear);
+  const clock=document.querySelector('.contact-time time');
+  const newYork=new Intl.DateTimeFormat('en-US',{
+    timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true
   });
+  let onContact=!clock.closest('main').hidden;
+  let timer;
+  function syncClock(){
+    clearTimeout(timer);
+    if(!onContact || document.hidden)return;
+    const now=new Date();
+    clock.dateTime=now.toISOString();
+    clock.textContent=newYork.format(now);
+    timer=setTimeout(syncClock,1000-now.getMilliseconds());
+  }
+  window.addEventListener('portfolio:route',event=>{
+    clear();
+    onContact=event.detail==='contact';
+    syncClock();
+  });
+  document.addEventListener('visibilitychange',syncClock);
+  syncClock();
 })();
 </script><script data-water-refraction>(()=>{function ia(){"use strict";let s=document.querySelector(".naeo-home"),e=s?.querySelector(".naeo-snow"),t=e?.getContext("2d",{alpha:!0});if(!t)return;let n=matchMedia("(prefers-reduced-motion:reduce)"),i=matchMedia("(max-width:768px)"),r=[],o=0,a=0,c=1,l=0,h=0,d=0,u=0,m=!1,x=!0,p=["117,143,155","170,151,168","159,153,129"].map(S=>{let A=document.createElement("canvas");A.width=A.height=48;let R=A.getContext("2d"),g=R.createRadialGradient(24,24,0,24,24,24);return g.addColorStop(0,`rgba(${S},.65)`),g.addColorStop(.16,`rgba(${S},.36)`),g.addColorStop(.43,`rgba(${S},.12)`),g.addColorStop(1,`rgba(${S},0)`),R.fillStyle=g,R.fillRect(0,0,48,48),A}),f=()=>i.matches&&!s.hidden&&!document.hidden&&!n.matches&&!m&&x;function v(){cancelAnimationFrame(l),l=0,h=0,t.clearRect(0,0,o,a),e.dataset.state=n.matches?"reduced":"paused"}function b(){f()&&!l&&(l=requestAnimationFrame(y))}function _(){if(!i.matches){v(),e.width=e.height=0,e.dataset.state="desktop";return}o=innerWidth,a=innerHeight,c=Math.min(devicePixelRatio||1,1.5),e.width=Math.round(o*c),e.height=Math.round(a*c),e.style.width=o+"px",e.style.height=a+"px",t.setTransform(c,0,0,c,0,0);let S=Math.max(24,Math.min(80,Math.round(o*a/10500)));for(;r.length<S;)r.push({x:Math.random()*o,y:Math.random()*a,depth:.25+Math.random()*.75,phase:Math.random()*Math.PI*2,sprite:p[Math.random()<.7?0:Math.random()<.5?1:2]});r.length=S;for(let A of r)A.x%=o,A.y%=a;e.dataset.count=String(S),b()}function y(S){if(l=0,!f()){v();return}if(h&&S-h<32){b();return}let A=h?Math.min((S-h)/1e3,.06):0;h=S,d+=A,t.clearRect(0,0,o,a);for(let R of r){R.y+=(11+R.depth*17)*A,R.x+=(3+Math.sin(d*.3+R.phase)*5)*A,R.y>a+14&&(R.y=-14,R.x=Math.random()*o),R.x>o+14&&(R.x=-14);let g=R.x+Math.sin(d*.65+R.phase)*(5+R.depth*7),w=2.6+R.depth*3.6;t.globalAlpha=(.48+R.depth*.42)*(.78+.22*Math.sin(d*1.1+R.phase)),t.drawImage(R.sprite,g-w,R.y-w,w*2,w*2)}t.globalAlpha=1,S>u&&(e.dataset.state="falling",e.dataset.time=d.toFixed(2),u=S+800),b()}addEventListener("resize",_,{passive:!0}),i.addEventListener("change",_),addEventListener("portfolio:route",S=>{S.detail!=="home"&&v()}),addEventListener("portfolio:home",()=>{m=!1,b()}),addEventListener("portfolio:drawer",()=>{m=!0,v()}),document.querySelector("#projectIndexDialog")?.addEventListener("close",()=>{m=!1,b()}),document.addEventListener("visibilitychange",()=>{document.hidden?v():b()}),n.addEventListener("change",()=>{v(),b()}),new IntersectionObserver(S=>{x=S[0].isIntersecting,x?b():v()}).observe(s),_()}function sa(s){let e="attribute vec2 position;varying vec2 uv;void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}",t=`
     float readHeight(vec2 bytes){return (dot(floor(bytes*255.+.5),vec2(256.,1.))-32768.)/16384.;}
