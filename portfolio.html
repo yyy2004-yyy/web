@@ -611,7 +611,6 @@ body.is-content .naeo-home{display:none!important}
   </svg>
   <a class="contact-mail" href="mailto:xieyuehao2004@gmail.com" rel="noopener noreferrer"><span>xieyuehao2004@gmail.com</span><span aria-hidden="true">↗</span></a>
   <div class="contact-links">
-   <a class="contact-mail-alt" href="https://mail.google.com/mail/u/0/?view=cm&amp;fs=1&amp;tf=1&amp;to=xieyuehao2004%40gmail.com" target="_blank" rel="noopener noreferrer"><span>Gmail</span> <span aria-hidden="true">↗</span></a>
    <a href="https://www.linkedin.com/in/yuehao-xie19/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
    <a href="./studio-assets/Yuehao-Xie-Resume.pdf" download="Yuehao-Xie-Resume.pdf">Résumé <span aria-hidden="true">↓</span></a>
   </div>
@@ -2136,14 +2135,15 @@ setHistory(openingRoute,true);
   }
   window.addEventListener('blur',clear);
 
-  // A desktop browser may have no mailto handler. Keep both compose options available.
+  // Build the desktop compose link from the same address used by the mobile mail app.
   const mail=document.querySelector('.contact-mail');
   const envelope=document.querySelector('.contact-envelope');
-  const alternate=document.querySelector('.contact-mail-alt');
   const appUrl=mail.getAttribute('href');
+  const composeUrl='https://mail.google.com/mail/u/0/?view=cm&fs=1&tf=1&to='+
+    encodeURIComponent(appUrl.slice('mailto:'.length));
   // Carry the draft through sign-in instead of losing it on Gmail's welcome page.
   const gmailUrl='https://accounts.google.com/ServiceLogin?service=mail&continue='+
-    encodeURIComponent(alternate.getAttribute('href'));
+    encodeURIComponent(composeUrl);
   const touchDevice=window.matchMedia('(hover: none) and (pointer: coarse)');
   function setComposeLink(link,useApp){
     link.setAttribute('href',useApp ? appUrl : gmailUrl);
@@ -2154,10 +2154,8 @@ setHistory(openingRoute,true);
     const useApp=touchDevice.matches;
     setComposeLink(mail,useApp);
     setComposeLink(envelope,useApp);
-    setComposeLink(alternate,!useApp);
     mail.title=useApp ? 'Open in your mail app' : 'Compose in Gmail';
     envelope.setAttribute('aria-label','Write to Yuehao in '+(useApp ? 'your mail app' : 'Gmail'));
-    alternate.firstElementChild.textContent=useApp ? 'Gmail' : 'Mail app';
   }
   syncComposeLinks();
   touchDevice.addEventListener('change',syncComposeLinks);
