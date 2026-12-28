@@ -668,6 +668,11 @@ function routeTo(route,{push=true}={}){
   const parts=String(route).split('/');
   route=parts[0];
   const requestedProject=parts[1];
+  // Keep previously shared Graphic links pointing to the moved case studies.
+  if(route==='graphic' && (requestedProject==='even'||requestedProject==='icepact')){
+    route='uxui';
+    if(!push)setHistory(`uxui/${requestedProject}`,true);
+  }
   if(!['home','about','contact','graphic','illustration','uxui'].includes(route))route='home';
   dispatchEvent(new CustomEvent('portfolio:route',{detail:route}));
   closeProjectIndex({restoreFocus:false});
@@ -757,9 +762,9 @@ const evenLabels = {
 </g>`
 };
 const projectData = [
-  { id:'icepact', name:'ICEPACT', year:2025, categories:['Graphic','UX/UI'], type:'Physical / Digital / Public system', art:'ice', description:'A project spanning physical, digital and public systems.' },
+  { id:'icepact', name:'ICEPACT', year:2025, categories:['UX/UI'], type:'Physical / Digital / Public system', art:'ice', description:'A project spanning physical, digital and public systems.' },
   {
-    id:'even', name:'EVEN', year:2026, categories:['Graphic','UX/UI'], type:'Experience / Visual identity', art:'even',
+    id:'even', name:'EVEN', year:2026, categories:['UX/UI'], type:'Experience / Visual identity', art:'even',
     media:[{
       src:'./studio-assets/projects/even/cover-v3.png', caption:'Overview',
       alt:'A phone displaying EVEN next to the PathSense sensor on textured paving.',
