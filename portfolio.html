@@ -227,6 +227,15 @@ body.is-content .naeo-home{display:none!important}
 .breakdown-image span+span{display:none}
 .breakdown-image img{width:100%;height:auto;display:block;max-width:none}
 .case-screens figure{margin:0}
+.demo-stage{display:grid;place-items:center;background:#d4e1dc;padding-block:min(6cqw,5svh)}
+.demo-phone{position:relative;width:min(76cqw,36svh,415px);aspect-ratio:862/1770;border-radius:17% / 8.25%;background:#101619;box-shadow:0 8px 18px -5px #142e2c38,0 2px 4px #142e2c14}
+/* The recorded device spans x=199–1061, y=24–1794. Only mask the outer black matte inline. */
+.demo-phone video:not(:fullscreen){display:block;position:absolute;top:-1.356%;width:100%;height:102.825%;object-fit:cover;object-position:47.84% center;clip-path:inset(1.32% 0 1.43% round 17% / 8.03%)}
+.demo-phone button{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;color:#244e50}
+.demo-phone button svg{width:clamp(50px,23%,78px);filter:drop-shadow(0 2px 6px #10292740)}
+.demo-phone button:is(:hover,:focus-visible){color:#376d70}
+.demo-phone:has(video:focus-visible){outline:2px solid #244e50;outline-offset:5px}
+.case-demo .case-legend{grid-template-columns:1fr auto}
 .case-scenes{display:grid;gap:var(--panel-gap)}
 .case-scenes .project-image{background:transparent}
 /* Match the rounded corners built into the rollator PNG in the paired view only. */
@@ -1061,6 +1070,13 @@ const projectData = [
   { id:'icepact', name:'ICEPACT', year:2025, categories:['UX/UI'], type:'Physical / Digital / Public system', art:'ice', description:'A project spanning physical, digital and public systems.' },
   {
     id:'even', name:'EVEN', year:2026, categories:['UX/UI'], type:'Experience / Visual identity', art:'even',
+    walkthrough:{
+      src:'./studio-assets/projects/even/prototype.mp4',
+      poster:'./studio-assets/projects/even/prototype-poster.png',
+      label:'EVEN prototype walkthrough', duration:'00:47',
+      description:'Set mobility preferences, compare routes, follow lock-screen directions and review a detour.'
+    },
+    setupGallery:setupPrototype,
     media:[{
       src:'./studio-assets/projects/even/cover-v3.png', caption:'Overview',
       alt:'A phone displaying EVEN next to the PathSense sensor on textured paving.',
@@ -1408,7 +1424,48 @@ function screenButton(screen){
   return `<button type="button" class="case-phone" data-screen="${screen.index}" aria-label="View ${escapeText(screen.caption)} fullscreen">${mediaMarkup(screen)}</button>`;
 }
 
-function screenGallery(groups,media,storyboard,testing){
+function prototypeFigure(clip){
+  if(!clip)return '';
+  return `<figure class="case-demo">
+    <div class="demo-stage">
+      <div class="demo-phone">
+        <video width="1278" height="1820" playsinline muted controls preload="none"
+          poster="${clip.poster}" src="${clip.src}" aria-label="${escapeText(clip.label)}"
+          aria-describedby="demoDescription"></video>
+        <button type="button" hidden aria-label="Play ${escapeText(clip.label)}">
+          <svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="currentColor"/><path d="M26 20 45 32 26 44Z" fill="white"/></svg>
+        </button>
+      </div>
+    </div>
+    <figcaption class="case-legend"><span>Prototype walkthrough</span><span>${escapeText(clip.duration)}</span></figcaption>
+    <span id="demoDescription" hidden>${escapeText(clip.description)}</span>
+  </figure>`;
+}
+
+function setupPrototype(article){
+  const video=article.querySelector('.demo-phone video');
+  const play=video.nextElementSibling;
+  function showPoster(){
+    video.controls=false;
+    play.hidden=false;
+  }
+  showPoster();
+  play.addEventListener('click',()=>{
+    play.hidden=true;
+    video.controls=true;
+    video.focus({preventScroll:true});
+    video.play().catch(showPoster);
+  });
+  video.addEventListener('ended',()=>{
+    const focused=document.activeElement===video;
+    showPoster();
+    video.load();
+    if(focused)play.focus({preventScroll:true});
+  });
+  addEventListener('portfolio:route',()=>video.pause(),{once:true});
+}
+
+function screenGallery(groups,media,storyboard,testing,walkthrough){
   if(!groups?.length)return '';
   const screens=groups.flatMap(group=>group.screens);
   const field=media.filter(item=>item.placement==='field');
@@ -1429,6 +1486,7 @@ function screenGallery(groups,media,storyboard,testing){
       <figcaption class="case-legend"><span>Interface overview</span><span>${screens.length} screens</span></figcaption>
     </figure>
     ${storyboard}
+    ${prototypeFigure(walkthrough)}
     ${groups.map(group=>`${caseIntro(group.intro)}
     <figure class="case-group">
       <div class="case-frames case-${group.tone}" data-count="${group.screens.length}">
@@ -1503,7 +1561,7 @@ function selectProject(id,{push=false,focus=false}={}){
         ${selectedMedia.some(media=>media.reference)?'<p class="project-preview-note">Reference photographs for layout preview.</p>':''}
       </div>
     </section>
-    ${project.gallery?project.gallery(selectedMedia):screenGallery(groups,selectedMedia,storyGallery(story,frames),project.testing)}
+    ${project.gallery?project.gallery(selectedMedia):screenGallery(groups,selectedMedia,storyGallery(story,frames),project.testing,project.walkthrough)}
     ${supporting.length?`<section class="project-process" aria-labelledby="processTitle">
       <h3 id="processTitle">Process &amp; details</h3>
       <div class="project-supporting-grid">${supporting.map(media=>mediaFigure(media)).join('')}</div>
