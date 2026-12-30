@@ -888,17 +888,17 @@ const festival = {
     ['ticket','./studio-assets/projects/music/ticket.webp','Admission ticket','A checkered admission ticket with a pink stub and vinyl record.',1700,1041],
     ['street','./studio-assets/projects/music/street-posters.webp','Street posters','The lineup, campaign slogan and artist portraits on three posters taped to a sunlit wall.',2400,1600],
     ['outdoor','./studio-assets/projects/music/street-banners.webp','Street banners','The festival slogan and lineup on two banners hanging from a lamppost.',3000,2000],
-    ['merch','./studio-assets/projects/music/wristbands-v2.webp','Wristbands','Three woven wristbands. The checkered band carries the cream and navy Everyday People wordmark on pink.',1254,1254,'Woven fabric'],
-    ['merch','./studio-assets/projects/music/pins.webp','Pins','Enamel pins shaped like the festival wordmark, a flower, a starburst and a pinwheel.',1254,1254,'Hard enamel'],
-    ['merch','./studio-assets/projects/music/vinyl-flower.webp','Vinyl','A black record with an orange flower on its label peeks out of a cobalt blue sleeve printed with oversized orange, cream and periwinkle petals.',1536,1024,'12″ record and sleeve'],
-    ['merch','./studio-assets/projects/music/tee.webp','T-shirt','The festival wordmark and a purple and red print on the back of a cream T-shirt.',1254,1254,'Screen print'],
-    ['merch','./studio-assets/projects/music/cap.webp','Cap','Navy cotton cap with cream lettering and an embroidered flower on the side.',1254,1254,'Embroidery'],
     ['social','./studio-assets/projects/music/profile.webp','Instagram profile','The festival profile and grid of campaign posts.'],
     ['social','./studio-assets/projects/music/feed.webp','Feed post','The slogan poster in the Instagram feed.'],
     ['social','./studio-assets/projects/music/countdown.webp','Lineup story','Festival lineup and a ticket countdown in Instagram Stories.'],
     ['social','./studio-assets/projects/music/story.webp','Artist story','Color portraits and a ticket countdown in Instagram Stories.'],
     ['handheld','./studio-assets/projects/music/instagram-in-hand.webp','At the festival','A hand wearing a checkered wristband holds a phone showing the Everyday People Instagram post in front of an outdoor stage.',1536,1024],
-    ['laptop','./studio-assets/projects/music/festival-laptop.webp','Website mockup','The Everyday People homepage on a laptop beside the festival record and a bookshelf speaker on a sunlit wooden desk.',1536,1024]
+    ['laptop','./studio-assets/projects/music/festival-laptop.webp','Website mockup','The Everyday People homepage on a laptop beside the festival record and a bookshelf speaker on a sunlit wooden desk.',1536,1024],
+    ['merch','./studio-assets/projects/music/wristbands-v2.webp','Wristbands','Three woven wristbands. The checkered band carries the cream and navy Everyday People wordmark on pink.',1254,1254,'Woven fabric'],
+    ['merch','./studio-assets/projects/music/pins.webp','Pins','Enamel pins shaped like the festival wordmark, a flower, a starburst and a pinwheel.',1254,1254,'Hard enamel'],
+    ['merch','./studio-assets/projects/music/vinyl-flower.webp','Vinyl','A black record with an orange flower on its label peeks out of a cobalt blue sleeve printed with oversized orange, cream and periwinkle petals.',1536,1024,'12″ record and sleeve'],
+    ['merch','./studio-assets/projects/music/tee.webp','T-shirt','The festival wordmark and a purple and red print on the back of a cream T-shirt.',1254,1254,'Screen print'],
+    ['merch','./studio-assets/projects/music/cap.webp','Cap','Navy cotton cap with cream lettering and an embroidered flower on the side.',1254,1254,'Embroidery']
   ].map(([placement,src,caption,alt,width,height,note],index)=>{
     if (placement==='logos') {width=1330; height=265; alt='Everyday People wordmark, '+caption.toLowerCase()+'.';}
     if (placement==='artists') {width=height=575; alt='Tinted portrait of '+caption+'.';}
@@ -1021,12 +1021,6 @@ function festivalGallery(media){
       <figure class="ep-outdoor">${view(outdoor)}${caption(outdoor.caption,'Outdoor mockup')}</figure>
     </section>
     <section class="ep-section">
-      ${intro('Festival merchandise','The checkerboard wraps around the wristbands. A flower from the pattern becomes a pin, a record label and a small embroidered detail on the cap.')}
-      <div class="ep-pair ep-merch">
-        ${group('merch').map(item=>`<figure${item.width>item.height?' class="ep-wide"':''}>${view(item)}${caption(item.caption,item.note)}</figure>`).join('')}
-      </div>
-    </section>
-    <section class="ep-section">
       ${intro('Social media','I kept the posters intact in the feed. In Stories, the space below the artwork holds a countdown and a link to tickets.')}
       <figure class="ep-social">
         <div>${group('social').map(view).join('')}</div>
@@ -1054,6 +1048,12 @@ function festivalGallery(media){
         </div>
         ${caption('Desktop walkthrough','01:39 · No sound')}
       </figure>
+    </section>
+    <section class="ep-section">
+      ${intro('Festival merchandise','The checkerboard wraps around the wristbands. A flower from the pattern becomes a pin, a record label and a small embroidered detail on the cap.')}
+      <div class="ep-pair ep-merch">
+        ${group('merch').map(item=>`<figure${item.width>item.height?' class="ep-wide"':''}>${view(item)}${caption(item.caption,item.note)}</figure>`).join('')}
+      </div>
     </section>
   </div>`;
 }
@@ -1162,13 +1162,13 @@ const projectData = [
     ],
     description:'**EVEN is a community-powered navigation app that recommends routes based on each user’s access needs and current road conditions.** It helps travelers compare routes, anticipate barriers and follow directions without constantly checking their phones.'
   },
+  { id:'food', name:'food', year:2026, categories:['Graphic'], type:'Graphic design', workingTitle:true, description:'Project images and details to be added.' },
+  festival,
   { id:'the-root-line', name:'The Root Line', year:2026, categories:['Graphic','UX/UI'], type:'Physical & digital systems', art:'root', description:'A project connecting physical and digital touchpoints.' },
   { id:'mugwort', name:'mugwort', year:2026, categories:['Graphic'], type:'Packaging / 3D', workingTitle:true, description:'Project images and details to be added.' },
   { id:'bus-stop', name:'bus stop', year:2026, categories:['UX/UI'], type:'3D', workingTitle:true, description:'Project images and details to be added.' },
   { id:'reverie', name:'reverie', year:2025, categories:['Illustration'], type:'Illustration', workingTitle:true, description:'Project images and details to be added.' },
   { id:'tea', name:'tea', year:2025, categories:['Graphic'], type:'Graphic design', workingTitle:true, description:'Project images and details to be added.' },
-  { id:'food', name:'food', year:2026, categories:['Graphic'], type:'Graphic design', workingTitle:true, description:'Project images and details to be added.' },
-  festival,
   { id:'type-study', name:'Type study', categories:['Graphic'], type:'Layout sample', art:'type', sample:true, description:'A typographic layout sample for this website prototype.' },
   { id:'drawing-study', name:'Drawing study', categories:['Illustration'], type:'Layout sample', art:'drawing', sample:true, description:'An original line drawing created for this website layout preview.' },
   { id:'line-study', name:'Line study', categories:['Illustration'], type:'Layout sample', art:'lines', sample:true, description:'A line composition created for this website layout preview.' }
