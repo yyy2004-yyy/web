@@ -340,6 +340,102 @@ body.is-content .naeo-home{display:none!important}
 @media(max-width:540px){.work-project-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.work-sidebar,.work-main{transition:none}}
 
+/* Everyday People — only the festival specimens use the project's own fonts. */
+@font-face{font-family:EPBayard;src:url('./studio-assets/projects/music/bayard.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:EPBarlow;src:url('./studio-assets/projects/music/barlow-condensed.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:EPBarlow;src:url('./studio-assets/projects/music/barlow-condensed-bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+.work-page:has([data-case="music"]){--ep-gap:clamp(10px,1.1vw,18px)}
+.work-page:has([data-case="music"]) .naeo-header-line{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--ep-gap)}
+@media(min-width:769px){
+  .work-page:has([data-case="music"]) .naeo-header{inset:0 0 auto;padding:calc(12px * var(--n)) var(--work-gutter) calc(15px * var(--n))}
+  .work-page:has([data-case="music"]) .naeo-header-line{padding-bottom:calc(12px * var(--n));border-bottom:1px solid}
+}
+.work-page:has([data-case="music"]) .work-mobile-heading{position:absolute;margin:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-case="music"]{container-type:inline-size}
+[data-case="music"] .project-introduction{column-gap:var(--ep-gap);padding-block:clamp(30px,3.1cqw,60px) clamp(40px,4.6cqw,82px)}
+[data-case="music"] .project-introduction h2{font-size:clamp(32px,5.1cqw,86px);margin-left:-.07em}
+[data-case="music"] .project-copy{letter-spacing:-.019em;line-height:1.36;max-width:none;text-wrap:pretty}
+[data-case="music"] .project-introduction .project-copy{font-size:clamp(16px,1.57cqw,25px)}
+[data-case="music"] .project-discipline{font-size:clamp(14px,1.12cqw,18px);letter-spacing:-.012em}
+[data-case="music"] picture,.work-card-image picture{display:block;width:100%;height:100%}
+.viewer-art picture{display:contents}
+.ep-work{--navy:#0f263e;--paper:#f6f6f5;--accent:#c72e75;--half:repeat(2,minmax(0,1fr));--four:repeat(4,minmax(0,1fr))}
+.ep-work figure,.ep-work ul,.ep-work h4,.ep-work h5{margin:0}
+.ep-work figure{min-width:0}
+.ep-work button{display:block;width:100%;cursor:zoom-in;min-width:0}
+.ep-work button img{display:block;width:100%;height:auto}
+.ep-work figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:clamp(13px,1.1cqw,17px);font-weight:400;line-height:1.34;letter-spacing:-.015em;margin-top:clamp(7px,.8cqw,14px)}
+.ep-work figcaption span+span{color:#666;text-align:right}
+.ep-pair,.ep-artists,.ep-social>div,.ep-patterns>div,.ep-wordmarks>div{display:grid;gap:var(--ep-gap);grid-template-columns:var(--half)}
+.ep-print figure:first-child img{aspect-ratio:3/2;object-fit:contain;background:var(--navy)}
+.ep-section{margin-top:clamp(40px,5.1cqw,88px);border-top:1px solid;padding-top:clamp(14px,1.25cqw,24px)}
+.ep-section:first-child{margin-top:0}
+.ep-section .case-intro{gap:var(--ep-gap);margin-bottom:clamp(22px,2.55cqw,48px)}
+.ep-section .case-intro h3{font-size:clamp(22px,2.1cqw,36px);letter-spacing:-.04em}
+.ep-section .project-copy{font-size:clamp(16px,1.45cqw,22px)}
+.ep-paper{padding:3.8cqw;color:var(--navy);background:var(--paper);font-family:EPBarlow,Helvetica,sans-serif}
+.ep-paper h4{color:var(--accent);font:400 clamp(22px,2.9cqw,52px)/1 EPBayard,Impact,sans-serif;letter-spacing:.025em;text-transform:uppercase}
+.ep-work .ep-palette{display:grid;grid-template-columns:var(--four);list-style:none;padding:0;margin-top:clamp(18px,2.6cqw,44px)}
+.ep-palette li{display:grid;grid-template-columns:max-content 1fr;gap:.18em .85em;align-content:end;min-width:0;min-height:clamp(104px,15cqw,275px);padding:clamp(12px,1.7cqw,32px);font:400 clamp(14px,1.42cqw,24px)/1.2 EPBarlow,Helvetica,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ep-palette li span:nth-child(odd){font-weight:700}
+.ep-palette li span:last-child{word-spacing:.14em}
+.ep-specimens{display:grid;grid-template-columns:var(--half);gap:var(--ep-gap);padding-top:3.8cqw}
+.ep-face h5{font:700 2.13cqw/1.1 EPBarlow,sans-serif;color:#161619;letter-spacing:.02em}
+.ep-glyphs{font:400 4.2cqw/1.08 EPBarlow,sans-serif;letter-spacing:.052em}
+.ep-bayard .ep-glyphs{font-family:EPBayard,Impact,sans-serif;font-size:4.85cqw;line-height:.935;letter-spacing:.05em}
+.ep-initials{height:19cqw;display:flex;align-items:center;font-size:19cqw;line-height:1;letter-spacing:.025em;margin:1cqw 0 1.4cqw -.025em}
+.ep-bayard .ep-initials{font-size:21.75cqw}
+.ep-alphabet span{display:block}
+.ep-face p{font:400 clamp(14px,1.55cqw,24px)/1.2 EPBarlow,sans-serif;margin-top:1.8cqw;letter-spacing:.01em}
+.ep-wordmarks>div{grid-template-columns:repeat(3,minmax(0,1fr));padding:5.4cqw 3.8cqw;gap:4.7cqw 3.8cqw;background:#faf8f3}
+.ep-outdoor{padding-top:clamp(22px,3cqw,56px)}
+.ep-patterns,.ep-motion,.ep-handheld{padding-top:clamp(48px,7cqw,120px)}
+.ep-patterns>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4cqw,40px)}
+.ep-patterns img{aspect-ratio:1.18;object-fit:cover}
+.ep-player{position:relative;aspect-ratio:16/9;background:var(--navy)}
+.ep-player video{display:block;width:100%;height:100%;object-fit:contain}
+.ep-player button{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;color:var(--navy)}
+.ep-player button svg{width:clamp(46px,6cqw,92px);filter:drop-shadow(0 2px 8px #0f263e30)}
+.ep-player button:is(:hover,:focus-visible){color:var(--accent)}
+.ep-desk{overflow:hidden}
+.ep-laptop{position:relative;aspect-ratio:3/2}
+/* The display occupies (305,101) to (1230,681) in the 1536 × 1024 photograph. */
+.ep-laptop .ep-player{position:absolute;left:19.86%;top:9.86%;width:60.22%;height:56.64%;aspect-ratio:auto;background:#080707;border-radius:1% / 1.55%;overflow:hidden}
+.ep-laptop video:not(:fullscreen){object-fit:fill}
+.ep-laptop .ep-player button svg{position:absolute;top:72%;transform:translateY(-50%);width:clamp(38px,5cqw,84px)}
+.ep-laptop button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.ep-artists{grid-template-columns:var(--four);row-gap:clamp(18px,2.1cqw,36px)}
+.ep-merch{row-gap:clamp(32px,4.8cqw,84px)}
+.ep-merch .ep-wide{grid-column:1/-1}
+.ep-social>div{grid-template-columns:var(--four);padding:3.4cqw;gap:2.4cqw;background:#f1eee8}
+.ep-social img{filter:drop-shadow(.13cqw .48cqw .6cqw rgb(26 16 7 / .17))}
+@container (max-width:840px){
+  .ep-section .case-intro{grid-template-columns:1fr;gap:10px}
+  .ep-face h5{font-size:clamp(16px,2.8cqw,24px)}
+  .ep-glyphs{font-size:4cqw}
+  .ep-bayard .ep-glyphs{font-size:4.6cqw}
+}
+@container (max-width:610px){
+  .ep-laptop{width:132%;margin-inline:-16%}
+  .ep-pair{grid-template-columns:1fr}
+  .ep-print{row-gap:22px}
+  .ep-artists,.ep-social>div,.ep-wordmarks>div{grid-template-columns:var(--half)}
+  .ep-paper{padding:5.5cqw 4cqw}
+  .ep-work .ep-palette{grid-template-columns:var(--half)}
+  .ep-palette li{min-height:clamp(96px,30cqw,168px);font-size:clamp(13px,4.1cqw,18px);padding:3.3cqw;column-gap:.7em}
+  .ep-specimens{padding-top:6cqw;column-gap:4cqw}
+  .ep-face h5{font-size:4.55cqw}
+  .ep-glyphs{font-size:4.32cqw}
+  .ep-bayard .ep-glyphs{font-size:4.91cqw}
+  .ep-face .ep-glyphs{letter-spacing:.03em}
+  .ep-initials{height:24cqw;font-size:23cqw;margin-block:2cqw}
+  .ep-bayard .ep-initials{font-size:26.6cqw}
+  .ep-face p{margin-top:3.2cqw;font-size:clamp(13px,3.8cqw,18px)}
+  .ep-wordmarks>div{gap:7cqw 5cqw;padding:7cqw 4cqw}
+  .ep-patterns img{aspect-ratio:.86}
+  .ep-social>div{gap:5cqw 4cqw;padding:6cqw 5cqw}
+}
+
 /* About and Contact share the homepage's columns, type and white space. */
 .info-page{font-weight:500}
 .info-page .naeo-header{position:fixed}
@@ -761,6 +857,206 @@ const evenLabels = {
   <path fill="#fff" transform="translate(245.964 1053.640) scale(0.023080 -0.023080)" d="M326 -15Q249 -15 188 11Q127 37 87 85Q47 133 35 200L127 214Q144 146 200 108Q255 70 330 70Q378 70 418 85Q457 100 480 128Q503 157 503 196Q503 220 495 237Q486 255 472 267Q458 279 440 287Q422 296 403 302L219 356Q189 365 161 379Q133 392 111 413Q89 434 76 463Q63 493 63 533Q63 596 96 642Q129 687 186 711Q243 735 315 735Q388 734 445 709Q502 684 540 637Q577 590 591 524L496 508Q489 551 463 583Q437 615 398 632Q360 650 314 650Q270 651 234 636Q199 621 178 596Q157 570 157 537Q157 503 176 483Q195 463 223 451Q250 440 277 432L414 393Q438 386 468 375Q499 363 528 342Q557 321 576 287Q595 253 595 201Q595 149 574 108Q553 68 516 41Q479 13 430 -1Q382 -15 326 -15ZM1062 0Q1013 -10 967 -8Q920 -6 883 11Q847 28 828 65Q812 97 811 130Q810 162 810 204L810 690L899 690L899 208Q899 175 899 151Q900 128 910 111Q928 79 967 73Q1006 68 1062 77ZM700 467L700 540L1062 540L1062 467ZM1385 -15Q1325 -15 1284 7Q1243 29 1222 66Q1202 103 1202 146Q1202 189 1218 220Q1234 251 1263 272Q1293 293 1334 305Q1373 315 1420 323Q1468 331 1517 337Q1566 343 1609 350L1577 331Q1578 403 1548 437Q1518 472 1444 472Q1395 472 1358 450Q1321 427 1306 378L1222 403Q1241 474 1297 515Q1353 555 1445 555Q1518 555 1571 529Q1623 503 1647 450Q1658 425 1661 395Q1664 366 1664 334L1664 0L1585 0L1585 130L1604 118Q1573 52 1518 18Q1463 -15 1385 -15ZM1399 60Q1447 60 1482 77Q1517 94 1539 122Q1560 151 1567 184Q1574 209 1575 240Q1576 270 1576 287L1607 274Q1563 267 1521 262Q1479 256 1441 250Q1404 244 1374 236Q1352 229 1333 217Q1314 206 1302 189Q1290 172 1290 147Q1290 124 1301 104Q1312 85 1336 72Q1360 60 1399 60ZM1854 0L1854 540L1934 540L1934 410L1921 427Q1930 452 1945 473Q1961 494 1980 507Q2000 524 2027 533Q2054 542 2081 544Q2109 545 2133 540L2133 457Q2105 464 2071 460Q2037 457 2009 436Q1983 417 1969 391Q1955 365 1949 334Q1944 303 1944 271L1944 0ZM2589 0Q2541 -10 2494 -8Q2448 -6 2411 11Q2374 28 2356 65Q2340 97 2338 130Q2337 162 2337 204L2337 690L2426 690L2426 208Q2426 175 2427 151Q2428 128 2437 111Q2455 79 2494 73Q2534 68 2589 77ZM2228 467L2228 540L2589 540L2589 467ZM3019 0L3019 720L3304 720Q3314 720 3328 719Q3343 719 3357 716Q3415 707 3455 676Q3494 645 3514 598Q3535 550 3535 493Q3535 409 3491 348Q3448 287 3364 272L3330 266L3108 266L3108 0ZM3448 0L3306 293L3394 320L3550 0ZM3108 351L3301 351Q3310 351 3322 352Q3334 353 3346 355Q3380 363 3402 384Q3423 406 3433 434Q3444 463 3444 493Q3444 523 3433 552Q3423 581 3402 602Q3380 623 3346 631Q3334 634 3322 635Q3310 636 3301 636L3108 636ZM3950 -15Q3869 -15 3811 22Q3752 58 3721 122Q3690 187 3690 271Q3690 355 3722 419Q3754 484 3812 519Q3870 555 3950 555Q4031 555 4089 519Q4147 482 4179 418Q4210 354 4210 271Q4210 186 4178 122Q4147 57 4088 21Q4030 -15 3950 -15ZM3950 70Q4033 70 4074 126Q4116 182 4116 271Q4116 362 4074 416Q4033 471 3950 471Q3893 471 3856 445Q3820 420 3802 375Q3784 330 3784 271Q3784 179 3826 124Q3868 70 3950 70ZM4585 -14Q4533 -14 4496 3Q4459 19 4434 46Q4410 74 4396 107Q4382 141 4376 176Q4370 211 4370 242L4370 540L4460 540L4460 270Q4460 232 4467 196Q4474 160 4491 132Q4507 104 4536 87Q4564 71 4607 71Q4640 71 4667 82Q4695 93 4714 116Q4734 139 4744 174Q4755 209 4755 256L4814 238Q4814 159 4785 103Q4757 47 4706 16Q4655 -14 4585 -14ZM4765 0L4765 145L4755 145L4755 540L4845 540L4845 0ZM5346 0Q5298 -10 5251 -8Q5205 -6 5168 11Q5131 28 5113 65Q5097 97 5095 130Q5094 162 5094 204L5094 690L5183 690L5183 208Q5183 175 5184 151Q5185 128 5194 111Q5212 79 5251 73Q5291 68 5346 77ZM4985 467L4985 540L5346 540L5346 467ZM5728 -15Q5648 -15 5589 20Q5529 55 5496 119Q5464 182 5464 267Q5464 355 5496 420Q5528 485 5587 520Q5645 555 5724 555Q5805 555 5862 518Q5919 480 5948 411Q5977 341 5973 245L5883 245L5883 277Q5882 377 5843 426Q5804 475 5727 475Q5644 475 5601 422Q5558 369 5558 270Q5558 175 5601 122Q5644 70 5724 70Q5777 70 5817 94Q5856 119 5879 165L5964 135Q5932 64 5869 24Q5806 -15 5728 -15ZM5528 245L5528 317L5927 317L5927 245Z"/>
 </g>`
 };
+// The sections share one image sequence so the full-screen viewer follows the page.
+const festival = {
+  id:'music', name:'Everyday People', year:2026, categories:['Graphic'],
+  type:'Graphic Design / Festival Identity',
+  description:'Psychedelic soul blends traditional R&B and soul vocals with the wild, trippy electric guitars, heavy basslines, and studio effects of 1960s and ’70s rock.\n\nThe festival takes its name from “Everyday People” by Sly and the Family Stone. The simple title evokes the sense of community that comes from a shared love of psychedelic soul.',
+  gallery:festivalGallery,
+  setupGallery:setupFestivalPlayers,
+  media:[
+    ['cover','./studio-assets/projects/music/cover.webp','Festival identity','Mint and pink Everyday People lettering over a blue and orange sunburst.',2440,1334],
+    ['logos','./studio-assets/projects/music/mint-pink.webp','Mint on pink'],
+    ['logos','./studio-assets/projects/music/orange-plum.webp','Tangerine on plum'],
+    ['logos','./studio-assets/projects/music/mustard-red.webp','Mustard on cherry'],
+    ['logos','./studio-assets/projects/music/cream-navy.webp','Cream on navy'],
+    ['logos','./studio-assets/projects/music/cream-mint.webp','Cream on mint'],
+    ['logos','./studio-assets/projects/music/cream-mustard.webp','Cream on mustard'],
+    ['patterns','./studio-assets/projects/music/waves.webp','Waves','A purple and red print of rolling waves, stars and flower shapes.',1350,1188],
+    ['patterns','./studio-assets/projects/music/checks.webp','Checks','The festival checkerboard with distorted reflections and print grain.',1340,1740],
+    ['patterns','./studio-assets/projects/music/flowers.webp','Flowers','Blue and orange flowers woven through the wave pattern.',1254,1254],
+    ['artists','./studio-assets/projects/music/george-clinton.webp','George Clinton'],
+    ['artists','./studio-assets/projects/music/erykah-badu.webp','Erykah Badu'],
+    ['artists','./studio-assets/projects/music/the-temptations.webp','The Temptations'],
+    ['artists','./studio-assets/projects/music/janelle-monae.webp','Janelle Monáe'],
+    ['artists','./studio-assets/projects/music/kool-and-the-gang.webp','Kool & the Gang'],
+    ['artists','./studio-assets/projects/music/black-pumas.webp','Black Pumas'],
+    ['artists','./studio-assets/projects/music/kadhja-bonet.webp','Kadhja Bonet'],
+    ['artists','./studio-assets/projects/music/bilal.webp','Bilal'],
+    ['posters','./studio-assets/projects/music/poster-soul.webp','Campaign poster','Free your mind, feed your soul. The festival slogan runs down the left of the poster.',1410,1828],
+    ['posters','./studio-assets/projects/music/poster-lineup.webp','Lineup poster','Eight acts above an illustration of the Motown Mansion, September 1, 2027.',1410,1832],
+    ['ticket','./studio-assets/projects/music/ticket.webp','Admission ticket','A checkered admission ticket with a pink stub and vinyl record.',1700,1041],
+    ['street','./studio-assets/projects/music/street-posters.webp','Street posters','The lineup, campaign slogan and artist portraits on three posters taped to a sunlit wall.',2400,1600],
+    ['outdoor','./studio-assets/projects/music/street-banners.webp','Street banners','The festival slogan and lineup on two banners hanging from a lamppost.',3000,2000],
+    ['merch','./studio-assets/projects/music/wristbands-v2.webp','Wristbands','Three woven wristbands. The checkered band carries the cream and navy Everyday People wordmark on pink.',1254,1254,'Woven fabric'],
+    ['merch','./studio-assets/projects/music/pins.webp','Pins','Enamel pins shaped like the festival wordmark, a flower, a starburst and a pinwheel.',1254,1254,'Hard enamel'],
+    ['merch','./studio-assets/projects/music/vinyl-flower.webp','Vinyl','A black record with an orange flower on its label peeks out of a cobalt blue sleeve printed with oversized orange, cream and periwinkle petals.',1536,1024,'12″ record and sleeve'],
+    ['merch','./studio-assets/projects/music/tee.webp','T-shirt','The festival wordmark and a purple and red print on the back of a cream T-shirt.',1254,1254,'Screen print'],
+    ['merch','./studio-assets/projects/music/cap.webp','Cap','Navy cotton cap with cream lettering and an embroidered flower on the side.',1254,1254,'Embroidery'],
+    ['social','./studio-assets/projects/music/profile.webp','Instagram profile','The festival profile and grid of campaign posts.'],
+    ['social','./studio-assets/projects/music/feed.webp','Feed post','The slogan poster in the Instagram feed.'],
+    ['social','./studio-assets/projects/music/countdown.webp','Lineup story','Festival lineup and a ticket countdown in Instagram Stories.'],
+    ['social','./studio-assets/projects/music/story.webp','Artist story','Color portraits and a ticket countdown in Instagram Stories.'],
+    ['handheld','./studio-assets/projects/music/instagram-in-hand.webp','At the festival','A hand wearing a checkered wristband holds a phone showing the Everyday People Instagram post in front of an outdoor stage.',1536,1024],
+    ['laptop','./studio-assets/projects/music/festival-laptop.webp','Website mockup','The Everyday People homepage on a laptop beside the festival record and a bookshelf speaker on a sunlit wooden desk.',1536,1024]
+  ].map(([placement,src,caption,alt,width,height,note],index)=>{
+    if (placement==='logos') {width=1330; height=265; alt='Everyday People wordmark, '+caption.toLowerCase()+'.';}
+    if (placement==='artists') {width=height=575; alt='Tinted portrait of '+caption+'.';}
+    if (placement==='social') {width=820; height=1690;}
+    const image={index,placement,src,caption,alt,width,height,note};
+    if(placement==='cover')image.mobileSrc='./studio-assets/projects/music/cover-mobile.webp';
+    return image;
+  })
+};
+
+function festivalStyleGuide(){
+  // sRGB to U.S. Web Coated (SWOP) v2, rounded to whole percentages.
+  const swatches=[
+    ['Navy',     '0F263E','96 80 48 53','white'],
+    ['Plum',     '652551','58 93 40 32','white'],
+    ['Cherry',   'D52938','15 95 82 4', 'white'],
+    ['Tangerine','F0A406','9 40 100 0', 'var(--navy)'],
+    ['Mustard',  'BEAE33','31 26 94 1', 'var(--navy)'],
+    ['Cream',    'F4ECD3','5 5 18 0',   'var(--navy)'],
+    ['Mint',     'A8D9D4','35 2 20 0',  'var(--navy)'],
+    ['Pink',     'F171AB','6 70 5 0',   'var(--navy)']
+  ];
+  return `<div class="ep-type ep-paper">
+    <h4>Brand fonts</h4>
+    <div class="ep-specimens">
+      ${[['bayard','Bayard','Logo and display'],['barlow','Barlow Condensed','Body text']].map(([key,name,role])=>
+        `<section class="ep-face ep-${key}">
+          <h5>${name}</h5><div class="ep-glyphs">
+            <div class="ep-initials">Aa</div>
+            <div class="ep-alphabet"><span>ABCDEFGHIJKLMN</span><span>OPQRSTUVWXYZ</span><span>abcdefghijklmnop</span><span>qrstuvwxyz</span><span>0123456789</span></div>
+          </div>
+          <p>${role}</p>
+        </section>`).join('')}
+    </div>
+  </div>
+  <ul class="ep-palette" aria-label="Color palette">
+    ${swatches.map(([name,hex,cmyk,ink])=>`
+      <li style="background:#${hex};color:${ink}" aria-label="${name}, HEX #${hex}, CMYK ${cmyk}">
+        <span>HEX</span><span>#${hex}</span>
+        <span>CMYK</span><span>${cmyk}</span>
+      </li>`).join('')}
+  </ul>`;
+}
+
+function setupFestivalPlayers(article){
+  const videos=article.querySelectorAll('.ep-player video');
+  videos.forEach(video=>{
+    const play=video.parentElement.querySelector('button');
+    video.controls=false;
+    play.hidden=false;
+    play.addEventListener('click',()=>{
+      play.hidden=true;
+      video.controls=true;
+      video.focus({preventScroll:true});
+      video.play().catch(()=>{ /* Native controls remain available for a retry. */ });
+    });
+    video.addEventListener('play',()=>{
+      videos.forEach(other=>{if(other!==video)other.pause();});
+    });
+    video.addEventListener('ended',()=>{
+      video.controls=false;
+      play.hidden=false;
+      video.load();
+      if(document.activeElement===video)play.focus({preventScroll:true});
+    });
+  });
+  addEventListener('portfolio:route',()=>videos.forEach(video=>video.pause()),{once:true});
+}
+
+function festivalGallery(media){
+  const group=name=>media.filter(image=>image.placement===name);
+  const view=image=>`<button type="button" data-media="${image.id}" aria-label="View ${escapeText(image.caption)} fullscreen">${mediaMarkup(image)}</button>`;
+  const caption=(label,note='')=>`<figcaption><span>${escapeText(label)}</span>${note?`<span>${escapeText(note)}</span>`:''}</figcaption>`;
+  const intro=(title,description)=>caseIntro({title,description});
+  const playButton=label=>`<button type="button" hidden aria-label="${escapeText(label)}">
+    <svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#f4ecd3"/><path d="M26 20 45 32 26 44Z" fill="currentColor"/></svg>
+  </button>`;
+  const ticket=group('ticket')[0],street=group('street')[0],outdoor=group('outdoor')[0];
+  const handheld=group('handheld')[0];
+  return `<div class="ep-work">
+    <section class="ep-section">
+      ${intro('Type & color','Bayard sets the headlines. Barlow Condensed carries the smaller details, from artist names to ticket information.')}
+      ${festivalStyleGuide()}
+    </section>
+    <section class="ep-section">
+      ${intro('Logo & patterns','I paired two colors in each version of the logo, one for the lettering and one for its shadow. The checkerboard reappears in the waves and flowers.')}
+      <figure class="ep-wordmarks">
+        <div>${group('logos').map(view).join('')}</div>
+        ${caption('Wordmark','Six color combinations')}
+      </figure>
+      <figure class="ep-patterns">
+        <div>${group('patterns').map(view).join('')}</div>
+        ${caption('Patterns','Waves, checks and flowers')}
+      </figure>
+      <figure class="ep-motion">
+        <div class="ep-player">
+          <video width="1920" height="1080" playsinline preload="none" controls
+            aria-label="Everyday People wordmark and patterns in motion"
+            poster="./studio-assets/projects/music/festival-motion.webp"
+            src="./studio-assets/projects/music/festival-motion.mp4"></video>
+          ${playButton('Play Everyday People animation with sound')}
+        </div>
+        ${caption('Visual identity in motion','00:30 · With sound')}
+      </figure>
+    </section>
+    <section class="ep-section">
+      ${intro('The lineup','Tinted portraits turn the checkerboard into a lineup. Each square works on its own or as part of the group.')}
+      <div class="ep-artists">${group('artists').map(item=>`<figure>${view(item)}${caption(item.caption)}</figure>`).join('')}</div>
+    </section>
+    <section class="ep-section">
+      ${intro('Festival posters','I split the tagline into six beats, one word per line. On the lineup poster, the same type brings eight acts onto a single bill.')}
+      <div class="ep-pair ep-posters">${group('posters').map(view).join('')}</div>
+    </section>
+    <section class="ep-section">
+      ${intro('Tickets & street displays','The checkerboard runs across the ticket, while oversized lettering and portraits carry the festival identity onto the street.')}
+      <div class="ep-pair ep-print">
+        <figure>${view(ticket)}${caption(ticket.caption,'Layout study')}</figure>
+        <figure>${view(street)}${caption(street.caption,'Outdoor mockup')}</figure>
+      </div>
+      <figure class="ep-outdoor">${view(outdoor)}${caption(outdoor.caption,'Outdoor mockup')}</figure>
+    </section>
+    <section class="ep-section">
+      ${intro('Festival merchandise','The checkerboard wraps around the wristbands. A flower from the pattern becomes a pin, a record label and a small embroidered detail on the cap.')}
+      <div class="ep-pair ep-merch">
+        ${group('merch').map(item=>`<figure${item.width>item.height?' class="ep-wide"':''}>${view(item)}${caption(item.caption,item.note)}</figure>`).join('')}
+      </div>
+    </section>
+    <section class="ep-section">
+      ${intro('Social media','I kept the posters intact in the feed. In Stories, the space below the artwork holds a countdown and a link to tickets.')}
+      <figure class="ep-social">
+        <div>${group('social').map(view).join('')}</div>
+        ${caption('Instagram','Profile, feed and Stories')}
+      </figure>
+      <figure class="ep-handheld">
+        ${view(handheld)}
+        ${caption(handheld.caption,'Instagram mockup')}
+      </figure>
+    </section>
+    <section class="ep-section ep-website">
+      ${intro('Website','The lineup changes color as you move between artists. On the ticket page, tearing off the stub reveals the General Admission and VIP options.')}
+      <figure>
+        <div class="ep-desk">
+          <div class="ep-laptop">
+            ${view(group('laptop')[0])}
+            <div class="ep-player">
+              <video width="1510" height="980" playsinline preload="none" controls
+                aria-label="Everyday People website walkthrough showing the lineup, merchandise, venue and tickets"
+                poster="./studio-assets/projects/music/festival-screen.webp"
+                src="./studio-assets/projects/music/festival-screen.mp4"></video>
+              ${playButton('Play Everyday People website walkthrough')}
+            </div>
+          </div>
+        </div>
+        ${caption('Desktop walkthrough','01:39 · No sound')}
+      </figure>
+    </section>
+  </div>`;
+}
 const projectData = [
   { id:'icepact', name:'ICEPACT', year:2025, categories:['UX/UI'], type:'Physical / Digital / Public system', art:'ice', description:'A project spanning physical, digital and public systems.' },
   {
@@ -872,7 +1168,7 @@ const projectData = [
   { id:'reverie', name:'reverie', year:2025, categories:['Illustration'], type:'Illustration', workingTitle:true, description:'Project images and details to be added.' },
   { id:'tea', name:'tea', year:2025, categories:['Graphic'], type:'Graphic design', workingTitle:true, description:'Project images and details to be added.' },
   { id:'food', name:'food', year:2026, categories:['Graphic'], type:'Graphic design', workingTitle:true, description:'Project images and details to be added.' },
-  { id:'music', name:'music', year:2026, categories:['Graphic'], type:'Graphic design', workingTitle:true, description:'Project images and details to be added.' },
+  festival,
   { id:'type-study', name:'Type study', categories:['Graphic'], type:'Layout sample', art:'type', sample:true, description:'A typographic layout sample for this website prototype.' },
   { id:'drawing-study', name:'Drawing study', categories:['Illustration'], type:'Layout sample', art:'drawing', sample:true, description:'An original line drawing created for this website layout preview.' },
   { id:'line-study', name:'Line study', categories:['Illustration'], type:'Layout sample', art:'lines', sample:true, description:'A line composition created for this website layout preview.' }
@@ -1026,8 +1322,7 @@ const photoSets={
     'type-study':['notebook','print','watercolor','process','drawing'],
     mugwort:['print','notebook','drawing','process','watercolor'],
     tea:['notebook','print','process','drawing','watercolor'],
-    food:['watercolor','print','drawing','process','notebook'],
-    music:['blue','print','drawing','process','notebook']
+    food:['watercolor','print','drawing','process','notebook']
   },
   Illustration:{
     'drawing-study':['drawing','notebook','process','watercolor','print'],
@@ -1054,6 +1349,7 @@ function mediaFor(project,category){
 function mediaMarkup(media,priority=false){
   const dimensions=media.width&&media.height?` width="${media.width}" height="${media.height}"`:'';
   const img=`<img src="${media.src}" alt="${escapeText(media.alt)}"${dimensions} decoding="${priority?'sync':'async'}" ${priority?'fetchpriority="high"':'loading="lazy"'}>`;
+  if(media.mobileSrc)return `<picture><source media="(max-width: 600px)" srcset="${media.mobileSrc}" width="1110" height="777">${img}</picture>`;
   if(media.labels){
     return img+`<svg class="screen-labels" viewBox="0 0 ${media.width} ${media.height}" aria-hidden="true" focusable="false">${media.labels}</svg>`;
   }
@@ -1197,7 +1493,7 @@ function selectProject(id,{push=false,focus=false}={}){
     return screen;
   })}));
   all('#projectList button').forEach(button=>button.setAttribute('aria-current',String(button.dataset.project===id)));
-  one('#projectArticle').innerHTML=`<article class="case-study" aria-labelledby="selectedProjectTitle">
+  one('#projectArticle').innerHTML=`<article class="case-study" data-case="${escapeText(id)}" aria-labelledby="selectedProjectTitle">
     ${mediaFigure(selectedMedia[0],true)}
     <section class="project-introduction">
       <div class="project-heading">${projectYear(project)===null?'':`<p class="project-case-year">${projectYear(project)}</p>`}<h2 id="selectedProjectTitle" tabindex="-1">${escapeText(project.name)}</h2></div>
@@ -1207,15 +1503,16 @@ function selectProject(id,{push=false,focus=false}={}){
         ${selectedMedia.some(media=>media.reference)?'<p class="project-preview-note">Reference photographs for layout preview.</p>':''}
       </div>
     </section>
-    ${screenGallery(groups,selectedMedia,storyGallery(story,frames),project.testing)}
+    ${project.gallery?project.gallery(selectedMedia):screenGallery(groups,selectedMedia,storyGallery(story,frames),project.testing)}
     ${supporting.length?`<section class="project-process" aria-labelledby="processTitle">
       <h3 id="processTitle">Process &amp; details</h3>
       <div class="project-supporting-grid">${supporting.map(media=>mediaFigure(media)).join('')}</div>
     </section>`:''}
   </article>`;
+  project.setupGallery?.(one('#projectArticle'));
   all('#projectArticle [data-media]').forEach(button=>button.addEventListener('click',()=>{
     const media=selectedMedia.find(item=>item.id===button.dataset.media);
-    openProjectImage(project,media,button);
+    openProjectImage(project,media,button,project.gallery?selectedMedia:[]);
   }));
   all('#projectArticle [data-screen]').forEach(button=>button.addEventListener('click',()=>{
     openProjectImage(project,screens[Number(button.dataset.screen)],button,screens);
@@ -1235,7 +1532,7 @@ function openProjectImage(project,media,button,screens=[]){
   if(dialog.open || !media)return;
   originatingImage=button;
   const browse=screens.length>1;
-  const kind=media.crop?'sketch':'screen';
+  const kind=project.gallery?'image':media.crop?'sketch':'screen';
   const detail=one('#projectDetail');
   detail.innerHTML=`<section class="viewer-shell${browse?' screen-viewer':''}">
     <h2 id="projectTitle" class="blank-title"></h2>
